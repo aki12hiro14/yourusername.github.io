@@ -98,3 +98,67 @@
  #records h1{font-size:22px}
  .recordJump{font-size:12px}
 }
+
+/* The full-width tag keeps its sales status and colour options together. */
+.workBadges,.tagPalette,.tagSummary,.tagViews{display:flex;align-items:center}
+.workBadges{gap:6px;flex-wrap:wrap}
+.sold{background:#f8e9ea;color:#88293b}
+.tags{grid-column:1/-1}
+.workCard.tags{display:grid;grid-template-columns:34% minmax(0,1fr)}
+.tags .workThumb{aspect-ratio:1.95}
+.tags .workThumb img{object-position:50% 56%}
+.tags .workCaption{padding-inline:clamp(14px,3vw,35px)}
+.tagPalette{gap:4px}
+.tagPalette i{width:14px;height:14px;display:block;border-radius:50%;box-shadow:inset 0 0 0 1px #21212115}
+.tagSummary{gap:9px;margin-top:14px;font-size:13px;color:var(--pine);font-weight:650}
+.tagSummary .icon{width:15px;height:15px;margin-left:-6px}
+.record.tags{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);align-items:stretch}
+.workMedia{min-width:0}
+.tags .workMedia{display:flex;flex-direction:column;background:#fcfbf7}
+.tags .openWork{aspect-ratio:1}
+.tags .openWork img{object-fit:contain}
+.tagViews{padding:9px;gap:6px;flex:1;border-top:1px solid var(--rule)}
+.tagViews button{padding:5px;flex:1;font-size:14px;font-weight:650;border-color:transparent;background:transparent;white-space:nowrap}
+.tagViews button[aria-pressed=true]{color:var(--pine);border-color:#c2d9cf;background:#e5f1eb}
+.tagViews button:first-child:before{content:'';border-radius:50%;background:#802039;width:14px;height:14px}
+.tagViews .tagPalette{gap:2px}
+.tagViews i{width:9px;height:9px}
+.colorNote{font-size:14px;margin:2px 0 16px}
+.colorSamples{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);margin-top:10px}
+.colorSamples span{display:grid;gap:6px;justify-items:center;font-size:13px}
+.colorSamples i{display:block;width:clamp(45px,5.7vw,72px);height:34px;border-radius:7px;box-shadow:inset 0 0 0 1px #0001}
+@media(min-width:1000px){.colorNote{margin-block:auto}}
+.ownerNote{color:var(--muted);margin:6px 0 0;font-size:13px}
+.ownerNote:has(+a:not([hidden])){display:none}
+.tags .ownerLink{margin-top:13px}
+.tags .workBody{min-width:0}
+@media(max-width:800px){
+ .workCard.tags{grid-template-columns:38% 1fr}
+ .tags .workCaption{padding:13px}
+ .tags .workCaption h3{font-size:clamp(15px,3.8vw,18px)}
+ .tags .workThumb{aspect-ratio:auto;position:relative}
+ .tags .workThumb img{position:absolute;inset:0}
+ .workCard.tags .cardType{display:none}
+ .tagSummary{font-size:12px;margin-top:9px;gap:6px}
+ .tagSummary .icon{margin-left:-4px}
+ .tagSummary i{width:12px;height:12px}
+ .tagPalette{gap:3px}
+ .record.tags{display:flex}
+ .tagViews{padding:7px}
+ .tagViews button{font-size:13px}
+ .workText{margin:10px 0}
+ .colorNote{font-size:13px;margin:0 0 10px}
+ .colorNote b{display:none}
+ .colorSamples{margin-top:0;gap:6px 10px}
+ .colorSamples span{display:inline-flex;align-items:center;gap:4px;font-size:12px}
+ .colorSamples i{width:11px;height:11px;border-radius:50%}
+}
+@media(max-width:370px){
+ .tags .workCaption{padding:9px}
+ .workBadges{gap:4px}
+ .tagSummary i{width:10px;height:10px}
+ .tagSummary{font-size:11px}
+ .tags .workCaption h3{font-size:14px}
+ .tagViews button{font-size:12px;gap:5px}
+ .tagViews i{width:7px;height:7px}
+}
