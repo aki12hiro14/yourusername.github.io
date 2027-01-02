@@ -35,8 +35,6 @@
 .workSpecs{margin-top:auto;font-size:13px;color:var(--muted);font-weight:550;line-height:1.8}
 .fileRow{border-top:1px solid var(--rule);margin-top:16px;padding-top:15px;font-size:14px}
 .fileRow small{color:var(--muted);font-size:13px}
-.fileRow code{display:block;font:500 13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:0;color:#344b45;overflow-wrap:anywhere;margin:5px 0 13px;user-select:all}
-.copyName{color:var(--pine);width:100%;font-weight:650;background:#f4f8f5;border-color:#d2e4d8}
 #fileAccess{display:flex;gap:14px;align-items:center;justify-content:space-between;margin:20px 0 15px;background:#e6eee8;border-radius:14px;padding:16px 20px;font-size:14px;color:#244e42}
 .accessTools{display:flex;align-items:center;gap:14px;flex-shrink:0}
 .accessTools:has(>a[hidden]){display:none}
@@ -130,7 +128,7 @@
 @media(min-width:1000px){.colorNote{margin-block:auto}}
 .ownerNote{color:var(--muted);margin:6px 0 0;font-size:13px}
 .ownerNote:has(+a:not([hidden])){display:none}
-.tags .ownerLink{margin-top:13px}
+.record .ownerLink{margin-top:13px}
 .tags .workBody{min-width:0}
 @media(max-width:800px){
  .workCard.tags{grid-template-columns:38% 1fr}
@@ -162,3 +160,6 @@
  .tagViews button{font-size:12px;gap:5px}
  .tagViews i{width:7px;height:7px}
 }
+
+.sampleNotice{font-size:13px;line-height:1.5;color:var(--muted);margin:-6px 0 14px}
+.homeWorks .sampleNotice{margin:-5px 0 12px}

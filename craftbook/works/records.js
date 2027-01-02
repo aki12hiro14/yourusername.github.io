@@ -3,7 +3,7 @@
  const works=[
   {id:'tags',title:'スポーツネームタグ',names:'小豆色・バレーボール',photo:'works/tags-azuki-sample.webp',width:1254,height:1254,
    alt:'白い立体文字とバレーボールをあしらった小豆色のネームタグ',
-   caption:'小豆色の台に、白い名前とチーム名。黒で縁取ったボールが立体的に浮かびます。',
+   caption:'小豆色の台に、白い文字で名前とチーム名「LUMI FOX」を入れました。黒で縁取ったボールが立体的に浮かびます。',
    spec:'84 × 32mm　·　PLA 3色',version:'21枚版',sold:true,layer:'0.24',
    alternate:{photo:'works/tags-colors-sample.webp',alt:'小豆色・黄色・オレンジ・水色・緑のスポーツネームタグの配色見本'},
    file:'volleyball',private:true,layout:'7枚 × 3プレート',bytes:3528818},
@@ -11,12 +11,12 @@
    caption:'左はRUIのクラブ、右はKOHARUのリボン。レンガ色と白を入れ替えた透かしのペアです。',
    alt:'左に赤地のRUI、右に白地のKOHARUの透かしメダル',
    spec:'直径60mm　·　PLA 2色', version:'v4 ペア版',units:'2枚',
-   file:'RUI_KOHARU_A1mini_60mm_v4_Pair.3mf',bytes:765370},
+   file:'gym-pair',private:true,bytes:765370},
   {id:'daruma',title:'勝だるま',names:'ひまり・HIMARI',photo:'works/daruma-pair.webp',width:1254,height:1254,
    caption:'左は白いはちまきに「ひまり」、右は黄色い花飾りと「HIMARI」。名前部分の充填方向を45°に設定したペアです。',
-   alt:'白はちまきのひまりと花飾りのHIMARIの勝だるまキーホルダー',
+   alt:'「ひまり」の白いはちまきと「HIMARI」の花飾りを付けた勝だるまキーホルダー',
    spec:'本体幅 約48mm　·　PLA 4色',version:'花飾り・名前45°版',units:'2個',
-   file:'Himari_Daruma_Flower_Name45.3mf',bytes:220032}
+   file:'daruma-pair',private:true,bytes:220032}
  ];
  const colors=['#802039','#ffc128','#ef6b1b','#21a9e9','#228653'];
  const colorLabels=['小豆色','黄色','オレンジ','水色','緑'].map((name,i)=>'<span><i style="background:'+colors[i]+'"></i>'+name+'</span>').join('');
@@ -54,24 +54,11 @@
       <div class="workSpecs">${w.spec}<br>ノズル 0.4mm　·　積層 ${w.layer||'0.2'}mm</div>
       <div class="fileRow">
         <div class="line space"><b>3MF　/　${w.layout||w.units+'を同時印刷'}</b><small>${w.bytes>=1000000?(w.bytes/1000000).toFixed(2)+' MB':Math.round(w.bytes/1000)+' KB'}</small></div>
-        ${w.private?'<p class="ownerNote">名入れデータは本人用リンクから開けます。</p>':'<code>'+w.file+'</code>'}
+        <p class="ownerNote">名入れデータは本人用リンクから開けます。</p>
         <a class="primary ownerLink" hidden target="_blank" rel="noopener noreferrer" data-source="${w.file}">${icon('save')}3MFを開く</a>
-        ${w.private?'':'<button type="button" class="copyName">ファイル名をコピー</button>'}
       </div>
     </div>`;
   el('recordList').append(item);
-  const copy=item.querySelector('.copyName');
-  if(copy)copy.onclick=async()=>{
-   try{
-    await navigator.clipboard.writeText(w.file);
-    copy.textContent='コピーしました';
-   }catch{
-    const range=document.createRange();range.selectNodeContents(item.querySelector('code'));
-    const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);
-    copy.textContent='選択したファイル名をコピーしてください';
-   }
-   setTimeout(()=>copy.textContent='ファイル名をコピー',3000);
-  };
   const open=item.querySelector('.openWork');
   const preview=open.querySelector('img');
   const views=item.querySelectorAll('.tagViews button');
@@ -90,7 +77,7 @@
  }
 
  // Only an encrypted address book lives here. Files stay in the owner's Library.
- const addressBook='aGXBcqSeGiJSofhr72RqTTUVD2X8RiirXu5GLl504cAKxpy9pIOk+a+QFFinb/oeJAjE1RRgA2YxwM/9+YJZotxsR53rSakw6W15ht8V2z+6NodDnA65fG0Oo0saMCLnw8Etg9faTzCQ5qpAd7jvVaqriBiUwMFJbdQUvYRRvVzu+9WR/ocVAB+JziLIR8b4q10lf5zJRW8Y0MB4V/eatLEdp4+Nn5nDk7n6T2Mdn8z7LjaxYCEqGxzpdTr5MY83uAb+8IulR7211eDUv66f/CWqASsNAZV0GzWSnu/22KxNe/wAOlEDsMsMuPPSs+WU+Y2Pyp+PvUuF3mF6fZRwCUtb1VihMwI8pTc6HZhP3pLPgT6+rkulHAG7hEdqx9IVGppIP+6VRx7cOgbUVx+tlaujR1mluADrbGAX9wmSf5RrWYhqD6MCKFcs6BGqAdSifT7ekxJ6ia9KT3JLgZmufG43nb07rvJXAw1cPhkVKTz+FY47b0Oqv85fqWNd/aYTcBbeTJyaCUtc3tGTmjKWDJRFaIrbZD5jWeGKovPM6EM7Dvq74pavzGt2Ld1dUUQbBXcfFEJOMT22jSU1vkCiz7DQoBfvxFUUKNkjWt14cra0JGF802mAc5gDXsgIYneQxQtXcP8YbcnCQOQs/SwAADkhNYYgxAU4RN7s0jinmHgL14wFkJ9m+pGOasW054XpLwuEQ3Bg29sqimAZKPbOXxroJODb8UaHGqTKqpepzU1BSDfPOo1ufezAcFi8yHJSlzSENLrsP/08zK1ekY7dK3F6U0GyIZjYMbeHgjJLb5FKV+UJoqDNpx7o+VzsJhRUmPfqSxccbEnfvrjTWuLbph76AgTA2Y6e9zIMxs/L+IAPL33KMWqVt3IbNKKSYa1LTSGnIgDb81T+MOtLtlytims/0SsHKR7tZa+DblJM';
+ const addressBook='AOTnfpoCgwyuf5/e6uPuRIA+BnVve+/Zr6jKL8NX9qojEDtukBGN8uhpakzJ5XrZUSMp3EO2ywnEOlRp1JlzVhjayGmc2ySxUgAp3stCIxvmGxRaihsY9fbnyUrJr09lt7iuIpQCM4WO4OT8jcRlDHpVY2clNhFJ4hCXwUIBYTUDwKOu819r80MI/XV8oQyz7wD0JfM5jqG/RfnfBdCgxP87xPE41MLk5Yb11BWqFvNf4sie0k0RB1MAQmXkGxwOJ/8HOVvXCFr11IFT89GcjuDmNFacMcVLTnQd9gDN5hgK/gva3DGqmDs75P0XGysWMXWi9WZvTAfW1/Cmctms3/TsgmjevX/ZQ3XNYykXBHkp9kWFubIXMZr8vmM3m/nqZPkRQGHGGq/2pt+Dz9OKZoxkCJkWp1/5Hw3UhFMcnPtb6pAPSJTb/NjCxnnm2z0HDeoLUXnQpug575g4/+NxGYh79AOy/mu154ixLjPe+yElWYi6ip7vFELrwOW/fzWsMvU5ZuSRQ7Fmc/nFlSmobTWTrJmzP6NPyXKw7k5gORKFIFYYttKoaH3SjyqHg7VXvGMqNPuGmQWNFdhz4dHGuTvUlYbckScZzYeYmlIlQZVsCbGF3s7ytRax/Y/TV1arWd3ggkkN04475Rcg7q1bJ67K8pjTetdWCBebYQBXbWKvps9tszSJLGkNaYQE6dcnboKMZrWPR82ZlfjC7thSHhdkU7I9KjIsYYSKMbBXF8hQMQeiTzob2pIj4jYnvMqveBoFBAuK2zWim3rjlvu7bitb3nJyqJW9W3ouq78i8GfjCsbhKK1L2a2/CGGz9DC+vOnkJFIYTXHHuNrqXxMS64XkWGgiYCE4G8lyrEZX04U=';
  const keyName='workshop:library-links:v1';
  const decode=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
  const links=Array.from(document.querySelectorAll('[data-source]'));
@@ -100,7 +87,6 @@
  function reset(){
   generation++;
   for(const a of links){a.hidden=true;a.removeAttribute('href')}
-  document.querySelectorAll('.copyName').forEach(b=>b.hidden=false);
   el('unlink').hidden=true;status.textContent=defaultMessage;
  }
  async function connect(code,remember){
@@ -114,7 +100,6 @@
    if(!urls.every(u=>u.origin==='https://chatgpt.com' && u.pathname==='/library' && u.searchParams.has('file_id')))throw Error('URL');
    if(seq!==generation)return;
    links.forEach((a,i)=>{a.href=urls[i].href;a.hidden=false});
-   document.querySelectorAll('.copyName').forEach(b=>b.hidden=true);
    el('unlink').hidden=false;
    status.textContent='3MFとZIPは、保存したChatGPTアカウントで開けます。';
    if(remember){
