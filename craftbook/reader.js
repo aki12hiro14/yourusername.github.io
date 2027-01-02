@@ -29,12 +29,13 @@ async function openLocal(html,remember){
  if(remember){
   try{localStorage.setItem(cacheId,html);cacheUI(true)}catch{byId('msg').textContent='自動表示は利用できません。次回は再度ファイルを選んでください。'}
  }
- reader.srcdoc=html;reader.hidden=false;document.body.classList.add('reading');
+ reader.srcdoc=html;displayReader();
 }
 function cacheUI(yes){byId('resume').hidden=byId('forget').hidden=!yes}
 window.addEventListener('message',event=>{
  if(event.origin!==location.origin||event.source!==reader.contentWindow||event.data!=='close-reader')return;
  document.body.classList.remove('reading');reader.hidden=true;reader.removeAttribute('srcdoc');
+ byId('toBook').textContent='製作ノートを開く　›';byId('localBook').scrollIntoView();
 });
 byId('pick').onchange=async event=>{
  const file=event.target.files[0];if(!file)return;
@@ -48,11 +49,30 @@ byId('pick').onchange=async event=>{
 byId('forget').onclick=()=>{
  try{localStorage.removeItem(cacheId);cacheUI(false);byId('remember').checked=false;byId('msg').textContent='自動表示を解除しました。追記した記録はこのブラウザに残ります。'}catch{}
 };
-async function startViewer(){
+async function startViewer(calendarOnly=false){
  try{
   const html=localStorage.getItem(cacheId);
-  if(html){cacheUI(true);await openLocal(html,false)}
+  if(html){cacheUI(true);if(!calendarOnly)await openLocal(html,false)}else if(!calendarOnly)byId('localBook').scrollIntoView();
  }catch{byId('msg').textContent='手元のノートを選び直してください。'}
 }
-byId('resume').onclick=startViewer;
-startViewer();
+function displayReader(){
+ reader.hidden=false;
+ document.body.classList.add('reading');
+ if(location.hash==='#calendar')history.replaceState(null,'',location.pathname+location.search);
+}
+byId('toCalendar').onclick=()=>{
+ document.body.classList.remove('reading');
+ reader.hidden=true;
+ history.replaceState(null,'','#calendar');
+ window.scrollTo(0,0);
+ byId('toBook').textContent='製作ノートに戻る　›';
+};
+byId('toBook').onclick=()=>{
+ if(reader.hasAttribute('srcdoc'))displayReader();
+ else startViewer();
+};
+byId('resume').onclick=()=>startViewer();
+if(location.hash==='#calendar')startViewer(true);
+else {
+ try{if(localStorage.getItem(cacheId))startViewer()}catch{}
+}

@@ -1,0 +1,57 @@
+:root{--green:#154b3d;--rust:#a53728;--rule:#dadccd;--quiet:#516b62;--paper:#fffef9;--bar:calc(46px + env(safe-area-inset-top))}
+body{-webkit-text-size-adjust:100%}
+header .line{height:56px}
+#toBook{margin-left:auto;background:none;color:white;border:1px solid #ffffff65;font:600 13px/1.5 -apple-system,"Hiragino Sans",sans-serif}
+#toCalendar{display:none}
+.reading #toCalendar{display:flex;position:fixed;inset:0 0 auto;align-items:center;justify-content:space-between;width:100%;padding:env(safe-area-inset-top) max(4%,env(safe-area-inset-right)) 0 max(4%,env(safe-area-inset-left));height:var(--bar);border:none;border-radius:0;background:var(--green);color:white;font-weight:700}
+#quickMonth{color:#ffe3a7;font-size:13px}
+#private{top:var(--bar);height:calc(100% - var(--bar))}
+#planner{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:16px}
+#planner h1{font-size:clamp(21px,6.6vw,29px);margin:1px 0 0;letter-spacing:.015em}
+#planner h3{font-size:16px;line-height:1.6;margin:12px 0 8px}
+#planner button{font-weight:650}
+#planner .hint{font-size:14px;color:var(--quiet);margin:5px 0 12px}
+#today{white-space:nowrap;background:var(--green);color:white;padding:6px 12px}
+#monthGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#monthGrid button{padding:7px 10px 9px;text-align:left;line-height:1.25;position:relative;font-size:clamp(13px,3.7vw,15px);border-radius:10px}
+#monthGrid button div{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
+#monthGrid strong{font-size:23px;font-weight:700;line-height:1.1}
+#monthGrid small{font-size:12px;font-weight:600;padding-left:2px}
+#monthGrid svg{width:22px;color:#678f81}
+#monthGrid .peak small:after{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--rust);vertical-align:super;margin-left:4px}
+#monthGrid button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+#monthGrid button[aria-pressed=true] svg{color:#f5d897}
+#monthGrid button[aria-pressed=true] small:after{background:#ffba77}
+#monthGrid button.complete:after{content:'✓';position:absolute;top:-5px;right:-4px;background:var(--green);color:white;border-radius:50%;border:1px solid var(--paper);font-size:11px;min-width:16px;text-align:center}
+.key{font-size:12px;color:var(--rust);margin:6px 0 10px}
+#planner details{font-size:14px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+#planner summary{cursor:pointer;font-weight:650;color:var(--green);padding:11px 0}
+#planner dl{display:grid;grid-template-columns:auto 1fr;gap:8px}
+#planner dt{font-weight:700;color:var(--rust)}
+#planner dd{margin:0}
+.caution,#savedNote{font-size:12px;color:var(--quiet);margin:8px 0 0}
+#plan{background:var(--paper);border-radius:14px;scroll-margin-top:8px;overflow:hidden;box-shadow:0 3px 14px #1a31170c;border:1px solid var(--rule)}
+.planNav{padding:8px 12px;background:var(--green);color:#fff}
+#planner .planNav button{border:1px solid #ffffff70;color:white;background:transparent;font-size:24px;line-height:1;min-width:42px;min-height:40px}
+.planText{padding:clamp(14px,4.2vw,25px);padding-top:16px}
+#product{font-size:clamp(20px,5.6vw,26px);margin:0 0 6px}
+#why,#prepText{font-size:15px;line-height:1.7;margin:0 0 14px}
+.prep{background:#faf0db;border-left:4px solid #c38f42;padding:10px 14px;margin:0 0 8px}
+#prepTitle{font-size:14px;color:#8b4020}
+#prepText{margin:3px 0 0}
+#done{font-weight:650;font-size:13px;color:var(--rust)}
+#steps label{display:grid;cursor:pointer;grid-template-columns:22px 34px 1fr;gap:8px;border-top:1px solid #e8e7df;padding:10px 0;font-size:15px}
+#steps input{width:20px;height:20px;margin:3px 0;accent-color:var(--green)}
+#steps b{color:var(--rust);font-size:14px;line-height:1.82}
+#steps input:checked~span{color:#63736d;text-decoration:line-through}
+#savedNote{margin:0 0 18px}
+#copyTitle{font-size:13px}
+#listing{border-left:3px solid #8ca499;padding:4px 12px;margin-top:8px}
+#backTop{display:block;margin-top:16px;text-align:center;font-size:14px}
+.source{padding:10px 0;border-top:1px dashed #cdd4c7;overflow-wrap:anywhere}
+.source small{color:var(--rust);font-weight:650;display:block}
+.source p{margin:4px 0 0}
+#planner a{color:var(--green);text-underline-offset:3px;font-weight:600}
+#localBook{margin:32px 0 12px;scroll-margin-top:18px}
+@media(min-width:780px){#planner{grid-template-columns:43% minmax(0,1fr);gap:clamp(18px,3vw,36px)}#monthGrid button{padding:12px 10px}#backTop{display:none}}
+@media(max-width:359px){#monthGrid button{padding:6px}#monthGrid svg{width:18px}#monthGrid strong{font-size:20px}#toBook{font-size:12px;padding:3px 6px}header .line{font-size:18px}#quickMonth{font-size:11px}#season{font-size:14px}}

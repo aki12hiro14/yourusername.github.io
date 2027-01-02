@@ -7,23 +7,56 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#164939">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; frame-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<link rel="stylesheet" href="book.css">
-<title>工房ノート｜製作と販売</title>
+<link rel="stylesheet" href="book.css?v=27.1">
+<link rel="stylesheet" href="calendar.css?v=27.1">
+<title>工房ノート｜年間販売カレンダーと製作記録</title>
 </head>
 <body>
 <div id="public">
-<header><div class="line wrap"><svg viewBox="0 0 32 32" width="28" fill="none" stroke="#f3d699" stroke-width="2"><path d="M2 5Q10 3 16 7Q22 3 30 5V26Q22 24 16 28Q10 24 2 26ZM16 7V28M6 11L12 12M6 16L12 17"/></svg>工房ノート</div></header>
+<header id="calendar"><div class="line wrap"><svg viewBox="0 0 32 32" width="28" fill="none" stroke="#f3d699" stroke-width="2"><path d="M2 5Q10 3 16 7Q22 3 30 5V26Q22 24 16 28Q10 24 2 26ZM16 7V28M6 11L12 12M6 16L12 17"/></svg>工房ノート<button id="toBook">製作ノートを開く　›</button></div></header>
 <main class="wrap">
+<section id="planner" aria-label="2027年の出品計画">
+ <div class="annual">
+  <div class="line space"><div><div class="kicker">2027 年　/　出品計画</div><h1>年間販売カレンダー</h1></div><button id="today">今月へ</button></div>
+  <p class="hint">月をタップして、売るものと準備を確認</p>
+  <div id="monthGrid" role="group" aria-label="月を選択"></div>
+  <div class="key">● は専門店で注文が集中する月</div>
+  <details id="outline"><summary>年間の売れどきと調査の根拠</summary>
+   <p>スポーツキーホルダー専門店の注文が集中する時期を目安に、行事の4〜6週間前から見本を準備する計画です。</p>
+   <dl><dt>1〜3月</dt><dd>卒団の記念品。1月下旬から入学準備も。</dd><dt>7〜8月</dt><dd>合宿用の目印と遠征バッグの名札。</dd><dt>11〜12月</dt><dd>年末表彰のメダルと卒団の早期受付。</dd></dl>
+   <div id="generalSources"></div>
+  </details>
+  <p class="caution">専門店の注文傾向や大会予定を参考にした販売案です。メルカリ全体の月別売上を示すものではありません。</p>
+ </div>
+ <article id="plan" aria-labelledby="product">
+  <div class="planNav line space"><button id="previousMonth" aria-label="前の月">‹</button><b id="season" aria-live="polite"></b><button id="nextMonth" aria-label="次の月">›</button></div>
+  <div class="planText">
+   <h2 id="product"></h2><p id="why"></p>
+   <div class="prep"><b id="prepTitle"></b><p id="prepText"></p></div>
+   <div class="line space"><h3 id="stepsHeading"></h3><span id="done" role="status"></span></div>
+   <div id="steps"></div>
+   <div id="savedNote">チェックはこのブラウザに保存されます。</div>
+   <div class="line space"><h3>メルカリのタイトル案</h3><button id="copyTitle">コピー</button></div>
+   <p id="listing"></p>
+   <details id="research"><summary id="researchTitle">調査メモと出典</summary><div id="sources"></div></details>
+   <a href="#calendar" id="backTop">↑　年間一覧に戻る</a>
+  </div>
+ </article>
+</section>
+<div id="localBook" class="kicker">製作ノートと使い方</div>
 <section class="book"><div id="cover"></div><div class="pad">
-<div class="kicker">WORKSHOP JOURNAL</div><h1>手元のノートを開く</h1>
+<div class="kicker">WORKSHOP JOURNAL</div><h2>手元のノートを開く</h2>
 <p>初回は保存した工房ノートのHTMLファイルを選びます。ファイルは端末の中で開きます。</p>
 <label class="open"><input type="file" id="pick" accept=".html,text/html"><span>ファイルを選ぶ</span><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M3 6h7l3 3h8v11H3zM3 12h18"/></svg></label>
 <label class="keep"><input id="remember" type="checkbox" checked>次回はこのブラウザで自動的に開く</label>
 <div role="status" id="msg"></div><button id="resume" hidden>保存したノートを開く</button> <button hidden id="forget">自動表示を解除</button></div></section>
 <section class="guide"><div class="line space"><div class="kicker" id="counter"></div><div class="line"><button id="last" aria-label="前のページ">←</button><button id="next" aria-label="次のページ">→</button></div></div><div id="sheet" aria-live="polite"></div></section>
-<p class="small">ここは工房ノートの読込用ページです。注文情報や写真、ノートの内容はGitHubに送信しません。共有端末では自動表示をオフにしてから開いてください。</p>
+<p class="small">注文情報や写真、ノートの内容はGitHubに送信しません。共有端末では自動表示をオフにしてから開いてください。</p>
 </main></div>
+<button id="toCalendar"><span>年間販売カレンダー</span><span id="quickMonth"></span></button>
 <iframe id="private" hidden title="手元の工房ノート" allow="clipboard-write"></iframe>
 <script src="artwork.js"></script>
-<script src="reader.js"></script>
+<script src="season-data.js?v=27.1"></script>
+<script src="calendar.js?v=27.1"></script>
+<script src="reader.js?v=27.1"></script>
 </body></html>
