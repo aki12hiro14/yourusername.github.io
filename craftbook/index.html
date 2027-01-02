@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#164939">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; frame-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <link rel="stylesheet" href="book.css?v=27.1">
-<link rel="stylesheet" href="calendar.css?v=27.2">
+<link rel="stylesheet" href="calendar.css?v=27.3">
 <title>工房ノート｜年間販売工程表と製作記録</title>
 </head>
 <body>
@@ -34,7 +34,10 @@
     <tfoot id="busy"></tfoot>
    </table>
   </div>
-  <p id="chartHint">月や棒をタップすると、下の計画が切り替わります。</p>
+  <div class="chartLinks">
+   <p id="chartHint">月や棒をタップすると、下の計画が切り替わります。</p>
+   <a href="medals/">表彰メダルの4競技見本と首ひも ›</a>
+  </div>
   <div class="selection">
    <div class="line space"><b id="chosen" aria-live="polite"></b><a href="#plan">作業を見る ↓</a></div>
    <div id="focusSchedule"></div>
@@ -79,7 +82,7 @@
 <button id="toCalendar"><span>年間販売工程表</span><span id="quickMonth"></span></button>
 <iframe id="private" hidden title="手元の工房ノート" allow="clipboard-write"></iframe>
 <script src="artwork.js"></script>
-<script src="season-data.js?v=27.2"></script>
+<script src="season-data.js?v=27.3"></script>
 <script src="calendar.js?v=27.2"></script>
 <script src="reader.js?v=27.1"></script>
 </body></html>

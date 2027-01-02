@@ -57,6 +57,10 @@ header .line{height:56px}
 #chartArea.expanded th button:after{content:'月';font-size:11px}
 #chartArea.expanded th button.complete:after{content:'✓'}
 #chartHint{font-size:12px;color:var(--quiet);margin:7px 0 12px}
+.chartLinks{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;column-gap:12px}
+.chartLinks a{font-size:14px;font-weight:700;color:var(--rust);padding:8px 0 12px;text-underline-offset:4px}
+@media(max-width:580px){.chartLinks #chartHint{margin-bottom:0}}
+@media print{.chartLinks{display:none}}
 .visuallyHidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .selection{border-top:2px solid var(--green);background:#fffef9;padding:8px clamp(10px,3vw,22px) 12px;border-bottom:1px solid var(--rule)}
 #chosen{font-size:18px}
