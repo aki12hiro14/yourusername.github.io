@@ -5,20 +5,57 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,noarchive,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#164939">
+<meta name="theme-color" content="#18584b">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; frame-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<link rel="stylesheet" href="book.css?v=27.1">
-<link rel="stylesheet" href="calendar.css?v=27.3">
-<title>工房ノート｜年間販売工程表と製作記録</title>
+<link rel="stylesheet" href="book.css?v=28.1">
+<link rel="stylesheet" href="calendar.css?v=28.1">
+<link rel="stylesheet" href="medals/medals.css?v=28.1">
+<title>ホーム｜工房ノート</title>
 </head>
 <body>
-<div id="public">
-<header id="calendar"><div class="line wrap"><svg viewBox="0 0 32 32" width="28" fill="none" stroke="#f3d699" stroke-width="2"><path d="M2 5Q10 3 16 7Q22 3 30 5V26Q22 24 16 28Q10 24 2 26ZM16 7V28M6 11L12 12M6 16L12 17"/></svg>工房ノート<button id="toBook">製作ノートを開く　›</button></div></header>
-<main class="wrap">
-<section id="planner" aria-label="2027年の出品計画">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol viewBox="0 0 24 24" id="sym-logo"><path fill="#18584b" stroke="none" d="M2 3.5 11 7v14L2 17.5zM13 7l9-3.5v14L13 21z"/><path fill="#b66a45" stroke="none" d="m4.6 2.4 7.4 3 7.4-3-7.4-2.2z"/><path stroke="#fff" stroke-width="1.2" d="m5 9 3.5 1.3M5 12l3.5 1.3"/></symbol><symbol viewBox="0 0 24 24" id="sym-home"><path d="M3 10 12 2.7 21 10v10a1 1 0 0 1-1 1h-5.5v-7h-5v7H4a1 1 0 0 1-1-1Z"/></symbol><symbol viewBox="0 0 24 24" id="sym-calendar"><rect x="3" y="4.7" width="18" height="16.5" rx="2.5"/><path d="M7.5 2.7v4m9-4v4M3 9.5h18M7 13h4m0 4h6"/></symbol><symbol viewBox="0 0 24 24" id="sym-medals"><circle cx="12" cy="9" r="6.6"/><path d="m7 13-2 9 7-3.5 7 3.5-2-9M9.3 9l1.8 1.8 3.8-4"/></symbol><symbol viewBox="0 0 24 24" id="sym-book"><path d="M3 3.2c4-.6 7 .1 9 1.6 2-1.5 5-2.2 9-1.6v16c-4-.6-7 .2-9 1.6-2-1.4-5-2.2-9-1.6ZM12 4.8v16M6 8h2m-2 4h2"/></symbol><symbol viewBox="0 0 24 24" id="sym-arrow"><path d="M4.5 12H20m-6-6 6 6-6 6"/></symbol><symbol viewBox="0 0 24 24" id="sym-back"><path d="M20 12H4M10 6l-6 6 6 6"/></symbol><symbol viewBox="0 0 24 24" id="sym-chev"><path d="m9 6 6 6-6 6"/></symbol><symbol viewBox="0 0 24 24" id="sym-help"><circle cx="12" cy="12" r="9.4"/><path d="M9.2 9a2.8 2.8 0 0 1 5.6 0c0 2.4-2.8 2.2-2.8 4.5m0 3.5v.1"/></symbol><symbol viewBox="0 0 24 24" id="sym-save"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol><symbol viewBox="0 0 24 24" id="sym-expand"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol><symbol viewBox="0 0 24 24" id="sym-parts"><rect x="4" y="2" width="16" height="20" rx="2.4"/><path d="M8 6h8M8 11h.2m3.7 0h.2m3.7 0h.2M8 15h.2m3.7 0h.2m3.7 0V18M8 18h.2m3.7 0h.2"/></symbol><symbol viewBox="0 0 24 24" id="sym-upload"><path d="M4 14v6h16v-6m-8 1V3m-5 5 5-5 5 5"/></symbol><symbol viewBox="0 0 24 24" id="sym-close"><path d="m6 6 12 12M6 18 18 6"/></symbol><symbol viewBox="0 0 24 24" id="sym-check"><path d="m5 12 5 5 9-10"/></symbol><symbol viewBox="0 0 24 24" id="sym-next"><path d="m10 6 6 6-6 6"/></symbol></svg>
+<header class="mast"><div class="wrap line">
+<a href="#home" class="brand" aria-label="工房ノート ホーム"><svg class="icon" aria-hidden="true"><use href="#sym-logo"/></svg> 工房ノート</a>
+<nav class="nav" aria-label="メイン"><a href="#home" data-view="home"><svg class="icon" aria-hidden="true"><use href="#sym-home"/></svg>ホーム</a><a href="#calendar" data-view="calendar"><svg class="icon" aria-hidden="true"><use href="#sym-calendar"/></svg>工程表</a><a href="#medals" data-view="medals"><svg class="icon" aria-hidden="true"><use href="#sym-medals"/></svg>メダル</a><a href="#book" data-view="book"><svg class="icon" aria-hidden="true"><use href="#sym-book"/></svg>製作ノート</a></nav>
+<a class="help" href="#guide"><svg class="icon" aria-hidden="true"><use href="#sym-help"/></svg> 使い方</a>
+</div></header>
+<main class="wrap" id="public">
+<section id="home" aria-label="ホーム">
+<div class="line space pageHead"><h1>ホーム</h1><div id="todayText"></div></div>
+<div class="homeGrid">
+<section class="agenda surface">
+<div class="mastCard">
+<svg class="engrave" viewBox="0 0 248 170" fill="none" aria-hidden="true">
+<g stroke="#d8dfbd" stroke-width="1.3" transform="rotate(19 145 89)">
+<path d="M120 48 112-20h66l-9 68m-39-8-7-60m36 60 8-60M118 22h54"/>
+<circle cx="145" cy="107" r="68"/><circle cx="145" cy="107" r="62"/><circle cx="145" cy="107" r="51"/>
+<circle cx="145" cy="107" r="56" stroke-width="3.5" stroke-dasharray="1 6.34"/>
+<path d="m145 71 10.7 22.4 24.3 3.4-17.6 17.3 4.4 24.4-21.8-11.7-21.8 11.7 4.4-24.4-17.6-17.3 24.3-3.4Z"/>
+<path d="M145 71v36l-21.8 31.5m43.6 0L145 107l35-10.2m-70 0 35 10.2M0 159q17-79 90-100m-88 90q28-78 87-100m116 26q30-36 41-82"/>
+</g></svg>
+<div class="miniLine"><i></i><span id="agendaMonth">今月の予定</span></div>
+<h2 id="agendaTitle"></h2>
+<a id="thisMonth" href="#plan">今月の販売計画 <svg class="icon" aria-hidden="true"><use href="#sym-arrow"/></svg></a>
+</div>
+<div class="checkInner"><div class="space line"><h3>今月の作業</h3><div class="track"><progress max="3" value="0" id="progress"></progress><b id="tally" role="status"></b></div></div>
+<div id="tasks"></div><p id="saveError" role="status" hidden></p></div>
+</section>
+<article class="featured surface">
+<a class="featureLink" href="#medals"><img src="medals/collection.webp" alt="ワインレッドの首ひもを付けた4競技の透かしメダル" width="900" height="900">
+<div class="featureCopy"><div><div class="kicker">試作ギャラリー　/　完成予想図</div>
+<h2>4競技の透かしメダル</h2></div><span class="round"><svg class="icon" aria-hidden="true"><use href="#sym-arrow"/></svg></span></div></a>
+</article>
+</div>
+<div class="shortcuts">
+<a href="#calendar"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#sym-calendar"/></svg></span><span><b>年間販売工程表</b><small>月別の予定と出品案</small></span><svg class="icon" aria-hidden="true"><use href="#sym-chev"/></svg></a>
+<a href="#parts"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#sym-parts"/></svg></span><span><b>材料費を計算</b><small>メダルの首ひもと金具</small></span><svg class="icon" aria-hidden="true"><use href="#sym-chev"/></svg></a>
+<a href="#book"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#sym-book"/></svg></span><span><b>製作ノート</b><small id="bookState">手元のノートを開く</small></span><svg class="icon" aria-hidden="true"><use href="#sym-chev"/></svg></a>
+</div>
+</section>
+<section id="planner" hidden aria-label="2027年の出品計画">
  <div class="annual">
   <div class="line space">
-   <div><div class="kicker">2027 年　/　工房ノート</div><h1>年間販売工程表</h1></div>
+   <div><div class="kicker">2027　 /　販売計画</div><h1>年間販売工程表</h1></div>
    <div class="line scaleControls"><button id="zoom" aria-pressed="false" aria-controls="gantt">拡大</button><button id="today">今月へ</button></div>
   </div>
   <div class="legend" aria-label="工程表の凡例">
@@ -36,7 +73,7 @@
   </div>
   <div class="chartLinks">
    <p id="chartHint">月や棒をタップすると、下の計画が切り替わります。</p>
-   <a href="medals/">表彰メダルの4競技見本と首ひも ›</a>
+   <a href="#medals">表彰メダルの4競技見本と首ひも ›</a>
   </div>
   <div class="selection">
    <div class="line space"><b id="chosen" aria-live="polite"></b><a href="#plan">作業を見る ↓</a></div>
@@ -69,20 +106,113 @@
   <p class="caution">専門店の注文傾向や大会予定を参考にした販売案です。メルカリ全体の月別売上を示すものではありません。</p>
  </div>
 </section>
-<div id="localBook" class="kicker">製作ノートと使い方</div>
-<section class="book"><div id="cover"></div><div class="pad">
-<div class="kicker">WORKSHOP JOURNAL</div><h2>手元のノートを開く</h2>
-<p>初回は保存した工房ノートのHTMLファイルを選びます。ファイルは端末の中で開きます。</p>
-<label class="open"><input type="file" id="pick" accept=".html,text/html"><span>ファイルを選ぶ</span><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M3 6h7l3 3h8v11H3zM3 12h18"/></svg></label>
-<label class="keep"><input id="remember" type="checkbox" checked>次回はこのブラウザで自動的に開く</label>
-<div role="status" id="msg"></div><button id="resume" hidden>保存したノートを開く</button> <button hidden id="forget">自動表示を解除</button></div></section>
-<section class="guide"><div class="line space"><div class="kicker" id="counter"></div><div class="line"><button id="last" aria-label="前のページ">←</button><button id="next" aria-label="次のページ">→</button></div></div><div id="sheet" aria-live="polite"></div></section>
-<p class="small">注文情報や写真、ノートの内容はGitHubに送信しません。共有端末では自動表示をオフにしてから開いてください。</p>
-</main></div>
-<button id="toCalendar"><span>年間販売工程表</span><span id="quickMonth"></span></button>
-<iframe id="private" hidden title="手元の工房ノート" allow="clipboard-write"></iframe>
+
+<section id="medals" hidden>
+<div class="line space pageHead"><div><div class="kicker">試作ギャラリー　/　4競技</div>
+<h1>透かしメダル</h1></div><a class="subBtn" href="#parts"><svg class="icon" aria-hidden="true"><use href="#sym-parts"/></svg> 材料費</a></div>
+<div class="medalShow surface">
+<div class="photoWrap">
+<button id="fullSize" aria-label="メダルの画像を拡大"><img id="heroImage" src="medals/collection.webp" width="900" height="900" alt="4競技の完成予想図"><span><svg class="icon" aria-hidden="true"><use href="#sym-expand"/></svg></span></button>
+</div>
+<div class="photoNote">
+<div id="photoIndex" class="kicker"></div>
+<h2 id="photoTitle"></h2>
+<div id="sports"></div>
+<div class="views" aria-label="表示する見本">
+<button data-pic="0">4競技</button>
+<button data-pic="1">バスケ・バド</button>
+<button data-pic="2">サッカー・バレー</button>
+</div>
+<p id="photoMemo"></p>
+<a class="primary" id="savePhoto" href="medals/sports-medals.jpg" download="SportsMedals_4.jpg"><svg class="icon" aria-hidden="true"><use href="#sym-save"/></svg> <span>正方形の画像を保存</span></a>
+<div class="note">架空の大会名を使ったAI完成予想図です。細部や金具の比率は実物と異なります。</div>
+</div></div>
+<div class="partNav"><a href="#parts"><svg class="icon" aria-hidden="true"><use href="#sym-parts"/></svg> 材料と費用</a><a href="#weigh"><svg class="icon" aria-hidden="true"><use href="#sym-check"/></svg> 計量と検品</a></div>
+<section class="split" id="parts">
+<div>
+<div class="kicker">01　/　材料</div>
+<h2>首ひもと金具の準備</h2>
+<p>えんじの平ひもを共通で使います。1枚につき、首に掛ける分と短い取り付けループを合わせて1m用意する想定です。</p>
+<label class="count">作る枚数 <input type="number" min="1" max="999" step="1" value="2" inputmode="numeric" id="qty"> 枚</label>
+<table>
+<thead><tr><th scope="col">購入先と規格</th><th scope="col">数量</th><th scope="col">金額</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://www.fiore-fiore.jp/SHOP/GROSGRAIN-TAPE-15.html" target="_blank" rel="noopener noreferrer">YKK グログランテープ ↗</a><small>幅15mm・ワインレッド G527<br>60円 / m</small></th><td id="metres">2m</td><td id="tape">120円</td></tr>
+<tr><th scope="row"><a href="https://store.shopping.yahoo.co.jp/y-ninokin/koki-15x20x3.html" target="_blank" rel="noopener noreferrer">にのきん 針金コキ ↗</a><small>銀色・鉄製・内寸15×20mm<br>線径3mm・182円 / 個</small></th><td id="joins">2個</td><td id="joinCost">364円</td></tr>
+<tr><th scope="row"><a href="https://www.fiore-fiore.jp/SHOP/A06400.html" target="_blank" rel="noopener noreferrer">安全バックル ↗</a><small>首の後ろ用・A06400-15JB<br>幅15mm・72円 / 個</small></th><td id="clasps">2個</td><td id="claspCost">144円</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">材料費の目安</th><td colspan="2" id="total" aria-live="polite">628円</td></tr></tfoot>
+</table>
+<p class="note">単品価格で1枚314円。送料、糸、メダル本体と工賃は含みません。購入前に単価と在庫をご確認ください。</p>
+</div>
+<div class="fit">
+<div class="kicker">02　/　組み立て</div>
+<h2>重さを足すのは、つなぎ目だけ</h2>
+<p>金具は1個<a href="https://item.rakuten.co.jp/auc-ninokin/koki-15x20x3/" target="_blank" rel="noopener noreferrer">公称6g</a>。参考にした新体操の本体は1枚約8〜9gの推定です。金具までで約14〜15g、首ひもとバックルの分が加わります。4競技の重量は未計測です。</p>
+<ol>
+<li><b>金具の上側</b>に首ひもを通し、正面でひねりが出ないように折り返しを縫い留めます。</li>
+<li><b>金具の下側</b>とメダルの長穴に短い平ひもを通し、重ねた部分を裏で縫います。金属が直接樹脂に当たらない長さを取ります。</li>
+<li><b>首の後ろ</b>に、引っ掛かると外れるバックルを付けます。厚さ約1mmまでの平ひもが目安です。端の処理と取り付けは販売元の説明に従います。</li>
+</ol>
+<p class="note">元の新体操モデルの長穴は16.8×3.5mm。幅15mmのひもが通るか、折り返しや縫い目の厚みも含めて試します。</p>
+</div>
+</section>
+<section class="check split" id="weigh">
+<div>
+<div class="kicker">03　/　計量</div>
+<h2>試作品を量る</h2>
+<p class="note">金具だけ公称値を入れています。実測後に書き換えてください。</p>
+<div class="weights">
+<label>本体（g）<input id="bodyMass" type="number" min="0" step="any" inputmode="decimal" placeholder="未計測"></label>
+<label>金具（g）<input id="jointMass" type="number" min="0" step="any" inputmode="decimal" value="6"></label>
+<label>ひも・留め具（g）<input id="ribbonMass" type="number" min="0" step="any" inputmode="decimal" placeholder="未計測"></label>
+</div>
+<div class="sum">1枚の合計 <output id="weight" aria-live="polite">未計測</output></div>
+</div>
+<div>
+<div class="kicker">04　/　試作チェック</div>
+<h2>仕上げの確認</h2>
+<label class="verify"><input type="checkbox">重さのある金具を付けても、メダルの表が前を向く。</label>
+<label class="verify"><input type="checkbox">金具の継ぎ目、縫い目、穴の縁に開きやほつれがない。</label>
+<label class="verify"><input type="checkbox">足元と外枠の接続、ゴールの網、ラケットの軸を実寸で試す。</label>
+<label class="verify"><input type="checkbox">装着前に、首から外した状態で安全バックルの作動を確認する。</label>
+<p class="note">表彰・撮影用。運動中は外します。入力内容はページを閉じると消えます。</p>
+</div>
+</section>
+
+<a href="#medals" class="up">メダルの見本に戻る ↑</a>
+</section>
+<section id="localBook" hidden>
+<div class="pageHead line space"><h1>製作ノート</h1></div>
+<div class="bookIntro surface"><div id="cover"></div><div class="pad">
+<div class="kicker">この端末のファイル</div><h2 id="noteTitle">ノートを開く</h2>
+<p>初めて使うときは、保存した工房ノートのHTMLを選びます。ファイルや製作記録は外部に送信されません。</p>
+<button id="resume" class="primary" hidden><svg class="icon" aria-hidden="true"><use href="#sym-book"/></svg> ノートに戻る</button>
+<label class="open"><input type="file" id="pick" accept=".html,text/html"><span><svg class="icon" aria-hidden="true"><use href="#sym-upload"/></svg> ファイルを選ぶ</span></label>
+<label class="keep"><input id="remember" type="checkbox" checked>次回は「製作ノート」からすぐ開く</label>
+<button hidden id="forget">この端末の自動読み込みを解除</button>
+<div role="status" id="msg"></div>
+</div></div>
+<p class="note">共用端末では自動読み込みをオフにしてください。端末を替えるときは、ノート内の「控えの管理」から記録を書き出します。</p>
+</section>
+<section id="guide" hidden>
+<div class="pageHead line space"><h1>使い方</h1><a class="subBtn" href="#home"><svg class="icon" aria-hidden="true"><use href="#sym-home"/></svg> ホーム</a></div>
+<div class="guideGrid"><article class="surface pad"><h2>よく使う操作</h2>
+<a href="#home">ホームで今月の作業を確認 <svg class="icon" aria-hidden="true"><use href="#sym-chev"/></svg></a>
+<a href="#calendar">工程表で月を選ぶ <svg class="icon" aria-hidden="true"><use href="#sym-chev"/></svg></a>
+<a href="#medals">見本を拡大・保存 <svg class="icon" aria-hidden="true"><use href="#sym-chev"/></svg></a>
+<a href="#parts">枚数から首ひもの費用を計算 <svg class="icon" aria-hidden="true"><use href="#sym-chev"/></svg></a>
+<a href="#localBook">ノートの読み込み・設定 <svg class="icon" aria-hidden="true"><use href="#sym-chev"/></svg></a>
+</article>
+<article class="surface pad"><div class="line space"><div class="kicker" id="counter"></div><div class="line"><button id="last" aria-label="前のページ"><svg class="icon" aria-hidden="true"><use href="#sym-back"/></svg></button><button id="next" aria-label="次のページ"><svg class="icon" aria-hidden="true"><use href="#sym-arrow"/></svg></button></div></div><div id="sheet" aria-live="polite"></div></article></div>
+</section>
+</main>
+<section id="bookView" hidden><div class="bookbar line space"><a href="#home"><svg class="icon" aria-hidden="true"><use href="#sym-home"/></svg> ホームへ</a><a href="#localBook">ファイル設定 <svg class="icon" aria-hidden="true"><use href="#sym-chev"/></svg></a></div><iframe id="private" title="手元の工房ノート" allow="clipboard-write"></iframe></section>
+<dialog id="lightbox"><div class="lightline line space"><a href="#home"><svg class="icon" aria-hidden="true"><use href="#sym-home"/></svg> ホーム</a><a id="lightSave" download><svg class="icon" aria-hidden="true"><use href="#sym-save"/></svg> 画像を保存</a><button id="lightClose" aria-label="閉じる"><svg class="icon" aria-hidden="true"><use href="#sym-close"/></svg></button></div><div id="zoomPic"><img id="bigPic" alt="拡大表示"></div></dialog>
+<noscript>このページを使うにはJavaScriptを有効にしてください。</noscript>
 <script src="artwork.js"></script>
 <script src="season-data.js?v=27.3"></script>
-<script src="calendar.js?v=27.2"></script>
-<script src="reader.js?v=27.1"></script>
+<script src="calendar.js?v=28.1"></script>
+<script src="medals/medals.js?v=28.1"></script>
+<script src="reader.js?v=28.1"></script>
 </body></html>

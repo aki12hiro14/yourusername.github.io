@@ -22,57 +22,128 @@ function show(i){
 }
 byId('last').onclick=()=>show(page-1);byId('next').onclick=()=>show(page+1);show(0);
 byId('cover').innerHTML=tagDrawing();
-async function openLocal(html,remember){
+const tasks=window.workshopTasks;
+const current=tasks.current;
+const monthData=window.workshopCalendar.months[current];
+const tally=()=>{
+ const n=byId('tasks').querySelectorAll(':checked').length;
+ byId('tally').textContent=n+' / 3';
+ byId('progress').value=n;
+};
+function homeTasks(){
+ byId('todayText').textContent=new Intl.DateTimeFormat('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short',timeZone:'Asia/Tokyo'}).format(new Date());
+ byId('agendaMonth').textContent=(current+1)+'月の予定　/　'+monthData[1];
+ byId('agendaTitle').textContent=monthData[2];
+ byId('tasks').replaceChildren(...monthData[4].map((text,k)=>{
+  const row=document.createElement('label'),box=document.createElement('input'),when=document.createElement('b'),copy=document.createElement('span');
+  box.type='checkbox';box.checked=tasks.get(current,k);
+  when.textContent=['上旬','中旬','下旬'][k];copy.textContent=text;
+  box.onchange=()=>{
+   if(!tasks.set(current,k,box.checked)){byId('saveError').hidden=false;byId('saveError').textContent='チェックはこの画面を開いている間だけ残ります。'}
+   tally();
+  };
+  row.append(box,when,copy);
+  return row;
+ }));
+ tally();
+}
+function cached(){try{return localStorage.getItem(cacheId)}catch{return null}}
+function cacheUI(){
+ const copy=Boolean(cached()),loaded=reader.hasAttribute('srcdoc');
+ byId('resume').hidden=!(copy||loaded);
+ byId('forget').hidden=!copy;
+ byId('noteTitle').textContent=loaded?'ノートを開いています':copy?'保存したノート':'ノートを開く';
+ byId('bookState').textContent=loaded?'続きから開く':copy?'保存したノートを開く':'手元のノートを開く';
+}
+async function validate(html){
  const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(html));
  const fingerprint=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');
- if(!releases.includes(fingerprint))throw Error('手元の工房ノートの元ファイルを選んでください。対応していないファイルです。');
- if(remember){
-  try{localStorage.setItem(cacheId,html);cacheUI(true)}catch{byId('msg').textContent='自動表示は利用できません。次回は再度ファイルを選んでください。'}
- }
- reader.srcdoc=html;displayReader();
+ if(!releases.includes(fingerprint))throw Error('登録済みの工房ノートのHTMLを選んでください。');
 }
-function cacheUI(yes){byId('resume').hidden=byId('forget').hidden=!yes}
+const pages={home:'home',calendar:'planner',plan:'planner',medals:'medals',parts:'medals',weigh:'medals',guide:'guide',book:'bookView',localBook:'localBook'};
+const titles={home:'ホーム',planner:'年間販売工程表',medals:'透かしメダル',guide:'使い方',bookView:'製作ノート',localBook:'ノートの読み込み'};
+let routeSeq=0,forceMonth=false;
+function routeKey(){
+ const key=location.hash.slice(1);
+ return Object.prototype.hasOwnProperty.call(pages,key)?key:'home';
+}
+async function route(){
+ const seq=++routeSeq;
+ const key=routeKey();
+ let target=pages[key];
+ if(key==='book'&&!reader.hasAttribute('srcdoc')){
+  const copy=cached();
+  target='localBook';
+  if(copy){
+   try{
+    await validate(copy);
+    if(seq!==routeSeq)return;
+    reader.srcdoc=copy;target='bookView';
+   }catch{byId('msg').textContent='手元のノートを選び直してください。'}
+  }
+ }
+ if(seq!==routeSeq)return;
+ if(byId('lightbox').open)byId('lightbox').close();
+ const active=target==='planner'?'calendar':target==='localBook'||target==='bookView'?'book':target;
+ const visible=byId(target);
+ for(const panel of new Set(Object.values(pages)))byId(panel).hidden=panel!==target;
+ document.body.classList.toggle('reading',target==='bookView');
+ byId('public').hidden=target==='bookView';
+ document.querySelectorAll('.nav a').forEach(link=>{
+  if(link.dataset.view===active)link.setAttribute('aria-current','page');
+  else link.removeAttribute('aria-current');
+ });
+ document.title=titles[target]+'｜工房ノート';
+ cacheUI();
+ if(target==='home')homeTasks();
+ if(target==='planner')document.dispatchEvent(new CustomEvent('workshop:showCalendar',{detail:forceMonth?{month:current+1}:{}}));
+ forceMonth=false;
+ const sub=['plan','parts','weigh'].includes(key)?byId(key):null;
+ const focus=(sub||visible).querySelector('h1,h2')||visible;
+ focus.tabIndex=-1;focus.focus({preventScroll:true});
+ if(sub)sub.scrollIntoView({block:'start'});else window.scrollTo(0,0);
+}
+function go(key){if(location.hash==='#'+key)route();else location.hash=key}
+document.addEventListener('click',event=>{
+ const anchor=event.target.closest('a[href^="#"]');
+ if(!anchor||event.defaultPrevented||event.button!==0||event.altKey||event.metaKey||event.ctrlKey||event.shiftKey)return;
+ const key=anchor.hash.slice(1);
+ if(!Object.prototype.hasOwnProperty.call(pages,key))return;
+ event.preventDefault();
+ forceMonth=anchor.id==='thisMonth';
+ go(key);
+});
+window.addEventListener('hashchange',route);
+window.addEventListener('storage',event=>{
+ if(event.key===cacheId)cacheUI();
+ if(event.key?.startsWith('workshop:calendar:')&&routeKey()==='home')homeTasks();
+});
+if('scrollRestoration' in history)history.scrollRestoration='manual';
 window.addEventListener('message',event=>{
  if(event.origin!==location.origin||event.source!==reader.contentWindow||event.data!=='close-reader')return;
- document.body.classList.remove('reading');reader.hidden=true;reader.removeAttribute('srcdoc');
- byId('toBook').textContent='製作ノートを開く　›';byId('localBook').scrollIntoView();
+ reader.removeAttribute('srcdoc');cacheUI();go('home');
 });
 byId('pick').onchange=async event=>{
  const file=event.target.files[0];if(!file)return;
+ const seq=routeSeq;
  try{
   byId('msg').textContent='';
   if(file.size>1000000)throw Error('工房ノートのHTMLファイルを選んでください。');
-  await openLocal(await file.text(),byId('remember').checked)
+  const html=await file.text();await validate(html);
+  if(seq!==routeSeq)return;
+  if(byId('remember').checked){
+   try{localStorage.setItem(cacheId,html)}catch{byId('msg').textContent='この環境では自動読み込みを使えません。'}
+  }
+  reader.srcdoc=html;go('book');
  }catch(err){byId('msg').textContent=err.message}
  event.target.value='';
 };
 byId('forget').onclick=()=>{
- try{localStorage.removeItem(cacheId);cacheUI(false);byId('remember').checked=false;byId('msg').textContent='自動表示を解除しました。追記した記録はこのブラウザに残ります。'}catch{}
-};
-async function startViewer(calendarOnly=false){
  try{
-  const html=localStorage.getItem(cacheId);
-  if(html){cacheUI(true);if(!calendarOnly)await openLocal(html,false)}else if(!calendarOnly)byId('localBook').scrollIntoView();
- }catch{byId('msg').textContent='手元のノートを選び直してください。'}
-}
-function displayReader(){
- reader.hidden=false;
- document.body.classList.add('reading');
- if(location.hash==='#calendar')history.replaceState(null,'',location.pathname+location.search);
-}
-byId('toCalendar').onclick=()=>{
- document.body.classList.remove('reading');
- reader.hidden=true;
- history.replaceState(null,'','#calendar');
- window.scrollTo(0,0);
- byId('toBook').textContent='製作ノートに戻る　›';
+  localStorage.removeItem(cacheId);reader.removeAttribute('srcdoc');cacheUI();
+  byId('remember').checked=false;
+  byId('msg').textContent='自動読み込みを解除しました。追記した記録はこのブラウザに残ります。';
+ }catch{byId('msg').textContent='自動読み込みの設定を変更できませんでした。'}
 };
-byId('toBook').onclick=()=>{
- if(reader.hasAttribute('srcdoc'))displayReader();
- else startViewer();
-};
-byId('resume').onclick=()=>startViewer();
-if(location.hash==='#calendar')startViewer(true);
-else {
- try{if(localStorage.getItem(cacheId))startViewer()}catch{}
-}
+byId('resume').onclick=()=>go('book');
+route();

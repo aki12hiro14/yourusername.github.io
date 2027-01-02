@@ -27,6 +27,11 @@
   try{return localStorage.getItem(key)==='1'}catch{return false}
  }
  const key=(i,k)=>'workshop:calendar:2027:'+i+':'+k;
+ function writeCheck(id,checked){
+  try{localStorage.setItem(id,checked?'1':'0');memory.delete(id);return true}
+  catch{memory.set(id,checked);return false}
+ }
+ window.workshopTasks={current,get:(i,k)=>has(key(i,k)),set:(i,k,v)=>writeCheck(key(i,k),v)};
  const chart=get('chartArea');
  const buttons=months.map(([label],i)=>{
   const m=i+1,th=el('th',''),button=el('button',m);
@@ -72,7 +77,7 @@
  schedule.forEach(item=>addRow('timeline',item.name,months.map((_,i)=>phase(item,i+1))));
  addRow('busy','専門店の繁忙期',months.map((_,i)=>peak.has(i+1)?'peak':''));
  function centerMonth(){
-  if(!chart.classList.contains('expanded'))return;
+  if(!chart.classList.contains('expanded')||!chart.clientWidth||chart.clientWidth>=chart.scrollWidth)return;
   const labelWidth=get('dates').cells[0].getBoundingClientRect().width;
   const col=buttons[selected].getBoundingClientRect();
   chart.scrollLeft+=col.left+col.width/2-chart.getBoundingClientRect().left-(chart.clientWidth+labelWidth)/2;
@@ -95,14 +100,21 @@
   }
   centerMonth();
  }
- get('zoom').onclick=()=>{
-  const expanded=chart.classList.toggle('expanded');
+ const small=window.matchMedia('(max-width:759px)');
+ let zoomed=true;
+ function updateScale(){
+  const expanded=small.matches&&zoomed;
+  chart.classList.toggle('expanded',expanded);
   get('zoom').setAttribute('aria-pressed',String(expanded));
   get('zoom').textContent=expanded?'全体':'拡大';
-  get('chartHint').textContent=expanded?'左右にスクロールして、月や棒を選べます。':'月や棒をタップすると、下の計画が切り替わります。';
+  get('chartHint').textContent=expanded?'左右にスクロールし、月を選ぶと予定が切り替わります。':'月や棒を選ぶと、下の計画が切り替わります。';
   if(expanded)centerMonth();else chart.scrollLeft=0;
- };
- window.addEventListener('resize',centerMonth);
+ }
+ get('zoom').onclick=()=>{zoomed=!zoomed;updateScale()};
+ small.addEventListener('change',updateScale);
+ // The planner can first become visible after a switch from home.
+ if('ResizeObserver' in window)new ResizeObserver(centerMonth).observe(chart);
+ else window.addEventListener('resize',centerMonth);
  function select(i,scroll=false){
   selected=(i+12)%12;
   const month=selected+1;
@@ -123,8 +135,7 @@
    const row=el('label',''),box=document.createElement('input'),id=key(selected,k);
    box.type='checkbox';box.checked=has(id);
    box.onchange=()=>{
-    memory.set(id,box.checked);
-    try{localStorage.setItem(id,box.checked?'1':'0')}catch{get('savedNote').textContent='この環境ではページを閉じると記録が消えます。'}
+    if(!writeCheck(id,box.checked))get('savedNote').textContent='この環境ではページを閉じると記録が消えます。';
     updateCounter();
    };
    row.append(box,el('b',['上旬','中旬','下旬'][k]),el('span',text));return row;
@@ -135,7 +146,7 @@
  get('today').onclick=()=>select(current);
  get('previousMonth').onclick=()=>select(selected-1,true);
  get('nextMonth').onclick=()=>select(selected+1,true);
- get('quickMonth').textContent=(current+1)+'月　'+months[current][0]+'　›';
+ if(get('quickMonth'))get('quickMonth').textContent=(current+1)+'月　'+months[current][0]+'　›';
  get('copyTitle').onclick=async()=>{
   const node=get('listing');
   try{await navigator.clipboard.writeText(node.textContent);get('copyTitle').textContent='コピー済み'}
@@ -145,5 +156,11 @@
    get('copyTitle').textContent='長押しでコピー';
   }
  };
- select(current);sourceList('generalSources',['team','school','medal','end']);
+ document.addEventListener('workshop:showCalendar',event=>{
+  const month=Number(event.detail?.month);
+  buttons.forEach((button,i)=>button.classList.toggle('complete',[0,1,2].every(k=>has(key(i,k)))));
+  select(Number.isInteger(month)&&month>=1&&month<=12?month-1:selected);
+  requestAnimationFrame(centerMonth);
+ });
+ updateScale();select(current);sourceList('generalSources',['team','school','medal','end']);
 })();
