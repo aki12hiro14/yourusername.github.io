@@ -10,20 +10,64 @@ header .line{height:56px}
 #planner h1{font-size:clamp(21px,6.6vw,29px);margin:1px 0 0;letter-spacing:.015em}
 #planner h3{font-size:16px;line-height:1.6;margin:12px 0 8px}
 #planner button{font-weight:650}
-#planner .hint{font-size:14px;color:var(--quiet);margin:5px 0 12px}
-#today{white-space:nowrap;background:var(--green);color:white;padding:6px 12px}
-#monthGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-#monthGrid button{padding:7px 10px 9px;text-align:left;line-height:1.25;position:relative;font-size:clamp(13px,3.7vw,15px);border-radius:10px}
-#monthGrid button div{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
-#monthGrid strong{font-size:23px;font-weight:700;line-height:1.1}
-#monthGrid small{font-size:12px;font-weight:600;padding-left:2px}
-#monthGrid svg{width:22px;color:#678f81}
-#monthGrid .peak small:after{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--rust);vertical-align:super;margin-left:4px}
-#monthGrid button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
-#monthGrid button[aria-pressed=true] svg{color:#f5d897}
-#monthGrid button[aria-pressed=true] small:after{background:#ffba77}
-#monthGrid button.complete:after{content:'✓';position:absolute;top:-5px;right:-4px;background:var(--green);color:white;border-radius:50%;border:1px solid var(--paper);font-size:11px;min-width:16px;text-align:center}
-.key{font-size:12px;color:var(--rust);margin:6px 0 10px}
+#planner{--stripe:repeating-linear-gradient(-55deg,#f6d492 0 3px,#d79936 3px 5px);--sale:#137465;--hot:#aa442e;--dots:radial-gradient(#ffdfc1 1px,transparent 1.2px) 0 0 / 6px 6px}
+#planner .annual{min-width:0}
+#planner .scaleControls{gap:6px}
+#today,#zoom{white-space:nowrap;padding:5px 12px;min-height:40px}
+#today{background:var(--green);color:white}
+#zoom[aria-pressed=true]{background:#deeee7;border-color:#83a995}
+.legend,.legend span{display:flex;align-items:center}
+.legend{margin:14px 0 10px;font-size:13px;font-weight:600;column-gap:clamp(10px,4vw,26px);row-gap:6px;flex-wrap:wrap}
+.legend span{gap:6px}
+.legend .stage{width:23px;height:11px;border-radius:3px}
+.prepBar{background:var(--stripe);box-shadow:inset 0 1px #87561936,inset 0 -1px #87561936}
+.sellBar{background:var(--sale)}
+.switchBar{background:linear-gradient(to right,transparent 0 65%,var(--sale) 65%),var(--stripe)}
+.peakBar{background:var(--dots),var(--hot)}
+#chartArea{position:relative;border-radius:11px;overflow-x:auto;overscroll-behavior-x:contain;isolation:isolate;background:var(--paper);border:1px solid #cbd2c9;scrollbar-color:#769d8b #e6e9df;scrollbar-width:thin}
+#gantt{width:100%;font-size:clamp(12px,3.3vw,15px);line-height:1.3;border-spacing:0;table-layout:fixed;font-variant-numeric:tabular-nums}
+#gantt .productCol{width:clamp(96px,26.2vw,165px)}
+#gantt th,#gantt td{padding:0;height:clamp(37px,9vw,45px);border-bottom:1px solid #dce2d8}
+#gantt tr>*+*{box-shadow:inset 1px 0 #20393314}
+#gantt tr>*:nth-child(3n+5){box-shadow:inset 1px 0 #20393340}
+#gantt tr>th:first-child{position:sticky;left:0;z-index:2;padding:0 0 0 clamp(6px,1.9vw,16px);text-align:left;background:var(--paper);box-shadow:1px 0 #ced6ca;font-weight:650}
+#gantt thead tr>th,#gantt thead tr>th:first-child{color:#234b40;background:#e5ece5}
+#gantt thead th span{font-size:.86em;color:#4c655d}
+#gantt th button{display:block;position:relative;border:0;border-radius:0;width:100%;padding:0;min-height:43px;background:transparent;font-size:clamp(12px,3.3vw,16px);letter-spacing:-.03em}
+#gantt th button:focus-visible{outline:3px solid #d68a14;outline-offset:-3px}
+#gantt th button[aria-pressed=true]{background:var(--green);color:white}
+#gantt th button[aria-current]:before{content:'';position:absolute;left:28%;top:4px;width:44%;height:3px;border-radius:2px;background:#df9927}
+#gantt th button.complete:after{content:'✓';position:absolute;left:0;right:0;bottom:1px;line-height:1;font-size:11px}
+#gantt td{position:relative;cursor:pointer;touch-action:manipulation}
+#gantt tbody tr:nth-child(even){background:#f6f8f3}
+#gantt tbody tr:nth-child(even) th{background:#f6f8f3}
+#gantt td.chosenMonth{background:#deeee6;box-shadow:inset 1px 0 #70a590,inset -1px 0 #70a590}
+#gantt td .stage{position:absolute;top:50%;transform:translateY(-50%);height:clamp(15px,3.8vw,19px);left:0;right:-.5px;pointer-events:none}
+#gantt td .stage.begin{left:2px;border-radius:5px 0 0 5px}
+#gantt td .stage.end{right:2px;border-radius:0 5px 5px 0}
+#gantt td .stage.begin.end{border-radius:5px}
+#gantt tfoot tr td,#gantt tfoot tr th:first-child{border:0;height:35px}
+#gantt tfoot th:first-child{font-size:.94em;color:#853524}
+#gantt tfoot td .stage{height:10px}
+#chartArea.expanded table{min-width:740px}
+#chartArea.expanded .productCol{width:124px}
+#chartArea.expanded th button{font-size:16px}
+#chartArea.expanded tbody td{height:45px}
+#chartArea.expanded tr>th:first-child{font-size:14px;box-shadow:1px 0 #bdcbbc,5px 0 8px -4px #2540392b}
+#chartArea.expanded th button:after{content:'月';font-size:11px}
+#chartArea.expanded th button.complete:after{content:'✓'}
+#chartHint{font-size:12px;color:var(--quiet);margin:7px 0 12px}
+.visuallyHidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.selection{border-top:2px solid var(--green);background:#fffef9;padding:8px clamp(10px,3vw,22px) 12px;border-bottom:1px solid var(--rule)}
+#chosen{font-size:18px}
+.selection a{font-size:13px;padding:4px 0}
+#focusSchedule>div{display:flex;align-items:baseline;gap:10px;line-height:1.6;font-size:14px;margin-top:5px}
+#focusSchedule b{letter-spacing:.05em;flex:none;font-size:12px;padding:1px 7px;border-radius:4px}
+.prepLabel{background:#f7e6bf;color:#734609}
+.sellLabel{background:#d9eee5;color:#105448}
+@media(hover:hover){
+ #gantt th button:hover,#gantt td:hover{outline:2px solid #639686;outline-offset:-2px}
+}
 #planner details{font-size:14px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 #planner summary{cursor:pointer;font-weight:650;color:var(--green);padding:11px 0}
 #planner dl{display:grid;grid-template-columns:auto 1fr;gap:8px}
@@ -53,5 +97,40 @@ header .line{height:56px}
 .source p{margin:4px 0 0}
 #planner a{color:var(--green);text-underline-offset:3px;font-weight:600}
 #localBook{margin:32px 0 12px;scroll-margin-top:18px}
-@media(min-width:780px){#planner{grid-template-columns:43% minmax(0,1fr);gap:clamp(18px,3vw,36px)}#monthGrid button{padding:12px 10px}#backTop{display:none}}
-@media(max-width:359px){#monthGrid button{padding:6px}#monthGrid svg{width:18px}#monthGrid strong{font-size:20px}#toBook{font-size:12px;padding:3px 6px}header .line{font-size:18px}#quickMonth{font-size:11px}#season{font-size:14px}}
+@media(min-width:780px){
+ #gantt th button:not(.complete):after{content:"月";font-size:12px;padding-left:2px}
+ #zoom{display:none}
+ .planText{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;align-items:start;padding-top:24px}
+ .focusLead{grid-column:1;grid-row:1}
+ .taskList{grid-area:1/2/3/3}
+ .taskList #stepsHeading{margin-top:0}
+ .examples{grid-column:1;grid-row:2}
+ #research,#backTop{grid-column:1/-1}
+ .planNav{padding:8px 20px}
+ #focusSchedule{display:flex;gap:30px}
+ #focusSchedule>div{font-size:15px}
+ #chartArea.expanded table{min-width:100%}
+ #chartHint{font-size:13px}
+}
+@media(max-width:420px){
+ #today,#zoom{font-size:13px;padding:4px 9px}
+}
+@media(max-width:359px){
+ #focusSchedule>div{font-size:13px;gap:6px}
+ #toBook{font-size:12px;padding:3px 6px}header .line{font-size:18px}#quickMonth{font-size:11px}#season{font-size:14px}
+ #gantt{font-size:11px}
+ #gantt .productCol{width:86px}
+ #gantt th button{font-size:11px}
+ .legend{font-size:12px;column-gap:10px}
+ .legend .stage{width:16px}
+ #today,#zoom{font-size:12px;padding:4px 8px}
+ #chartHint{font-size:11px}
+}
+@media print{
+ header,#zoom,#today,#backTop,.selection a,#chartHint,#localBook,.book,.guide,.small,#copyTitle,.planNav button{display:none!important}
+ .wrap{width:100%}
+ #chartArea.expanded table{min-width:100%}
+ #planner{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #planner>*{break-inside:avoid}
+ #chartArea{overflow:visible}
+}
