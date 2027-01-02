@@ -11,7 +11,11 @@
    text:'クラブを持つ姿とリボンが描く曲線を、円の中に収めました。赤と白を入れ替えたペアのメダルです。下の縁には季節の言葉を、中央には名前を入れています。'},
   {key:'doll',name:'勝だるま',label:'制作実績',image:'daruma-pair',alt:'白いはちまきと黄色い花飾りの勝だるまの見本',
    size:'本体幅 約48 mm',short:'はちまきと花飾り。頑張る人のそばに、小さな応援を。',
-   text:'はちまきにはひらがな、花飾りのだるまにはローマ字で名前を添えたペア。おなかの「勝」の文字が目印です。黄色の応援メッセージを入れる裏面は、これから試作するデザイン案です。'}
+   text:'はちまきにはひらがな、花飾りのだるまにはローマ字で名前を添えたペア。おなかの「勝」の文字が目印です。黄色の応援メッセージを入れる裏面は、これから試作するデザイン案です。'},
+  {key:'gokaku',name:'合格祈願だるま',label:'制作実績',image:'gokaku-back',alt:'黒い台座に並ぶ赤いだるまの裏面。白い文字で左に「祈」、右に「願」',
+   front:{image:'gokaku-front',alt:'はちまきの「合」と白い桜の「格」を並べた合格祈願だるまの表面'},
+   size:'高さ 約63 mm／台座 約52 × 32 mm',short:'2体並べると表は「合格」、裏は「祈願」。名前入りの小さな応援団です。',
+   text:'はちまきにはひらがな、桜のだるまにはローマ字で名入れします。塾やクラスのみんなに、一人ずつ違うお名前で。\n\nだるま2体と台座2個で1セットです。\n金具なし　1,280円\nキーホルダー金具1組付き　1,480円（先着25名様）\n金具なしは10セット以上で1セット1,000円です。名入れ・送料込みです。'}
  ];
  const file = item => 'works/'+item.image+'.webp';
  const icon = '<svg class="icon" aria-hidden="true"><use href="#sym-arrow"/></svg>';
@@ -35,7 +39,9 @@
   });
  });
  // Public examples only. Never use workshop or customer records to populate the gallery.
- const popup=get('workPopup'), photo=get('popImage'), options=all('.photoChoice button');
+ const popup=get('workPopup'), photo=get('popImage'), choices=popup.querySelector('.photoChoice'), options=all('.photoChoice button');
+ const fine=popup.querySelector('.popFine'), sampleNote=fine.textContent;
+ const tagLabels=options.map(b=>b.textContent);
  let feature=0, selected=0;
  function showFeature(n){
   feature=(n+products.length)%products.length;
@@ -65,8 +71,9 @@
  showFeature(0);
  function showVariation(i){
   const item=products[selected];
-  photo.src=i?'works/tags-colors-sample.webp':file(item);
-  photo.alt=i?'小豆色・黄色・オレンジ・水色・緑の5種類の配色とスポーツの見本':item.alt;
+  const view=item.front ? (i?item:item.front) : i?{image:'tags-colors-sample',alt:'小豆色・黄色・オレンジ・水色・緑の5種類の配色とスポーツの見本'}:item;
+  photo.src=file(view);
+  photo.alt=view.alt;
   options.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
  }
  options.forEach((b,i)=>b.onclick=()=>showVariation(i));
@@ -78,7 +85,11 @@
   get('popLabel').textContent=item.label;
   get('productNote').textContent=item.text;
   get('productSize').textContent=item.size;
-  popup.querySelector('.photoChoice').hidden=i!==0;
+  choices.hidden=i!==0&&!item.front;
+  choices.setAttribute('aria-label',item.front?'合格祈願だるまの表裏':'ネームタグの見本');
+  const labels=item.front?['表「合格」','裏「祈願」']:tagLabels;
+  options.forEach((b,k)=>b.textContent=labels[k]);
+  fine.textContent=item.front?'実物写真の名前は伏せ、背景をAIで加工しています。積層の線や、細かい文字の周りに糸引きが残る場合があります。':sampleNote;
   get('popBack').hidden=i!==2;
   showVariation(variation);
   popup.showModal();
@@ -122,25 +133,29 @@
  });
  get('popBack').onclick=()=>{popup.close();side(true);};
  // Compose an inquiry on the device. There is no submission endpoint.
- const product=get('itemPick'), count=get('countPick'), date=get('datePick');
+ const product=get('itemPick'), count=get('countPick'), date=get('datePick'), hardware=get('hardwarePick');
  const memo=get('orderCopy'), copy=get('copyMemo'), notice=get('copyNotice'), hint=notice.textContent;
  const now=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
  date.min=now;
  function compose(){
+  const isPair=products[product.selectedIndex]?.key==='gokaku';
+  get('gokakuOrder').hidden=!isPair;
+  get('countLabel').textContent=isPair?'セット数':'数量';
   get('useWish').hidden=product.selectedIndex!==2;
-  const request=product.selectedIndex===2&&get('addWish').checked?'裏面に「'+get('dback-left').textContent+'」を入れられますか。\n':'';
+  const request=isPair?(hardware.value==='ring'?'キーホルダー金具1組付き（各セット）\n':'金具なし\n'):
+   product.selectedIndex===2&&get('addWish').checked?'裏面に「'+get('dback-left').textContent+'」を入れられますか。\n':'';
   const qtyOK=count.validity.valid, dateOK=date.validity.valid;
   copy.disabled=!qtyOK||!dateOK;
   notice.textContent=!qtyOK?'数量は1〜999の整数、または空欄にしてください。':!dateOK?'お届け希望日は今日以降を選んでください。':hint;
   if(copy.disabled){memo.value='';return;}
-  const unit=product.selectedIndex===2?'個':'枚';
+  const unit=isPair?'セット':product.selectedIndex===2?'個':'枚';
   const n=count.value?count.valueAsNumber+unit:'未定';
   const d=date.value?date.value.split('-').map(Number).join('/'):'未定';
   memo.rows=request?8:6;
   memo.value=product.value+'について、制作のご相談です。\n数量：'+n+'\nお届け希望日：'+d+'\n'+request+'料金と納期を教えていただけますか。';
  }
  get('wishRequest').onclick=()=>{product.selectedIndex=2;get('addWish').checked=true;compose();};
- [product,count,date,get('addWish')].forEach(input=>{input.addEventListener('input',compose);input.addEventListener('change',compose);});
+ [product,count,date,hardware,get('addWish')].forEach(input=>{input.addEventListener('input',compose);input.addEventListener('change',compose);});
  get('popRequest').onclick=()=>{product.selectedIndex=selected;compose();popup.close();};
  copy.onclick=async()=>{
   if(copy.disabled)return;

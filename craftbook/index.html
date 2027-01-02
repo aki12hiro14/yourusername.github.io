@@ -12,12 +12,12 @@
 <link rel="stylesheet" href="book.css?v=31.0">
 <link rel="stylesheet" href="calendar.css?v=29.2">
 <link rel="stylesheet" href="medals/medals.css?v=29.2">
-<link rel="stylesheet" href="works/records.css?v=30.1">
-<link rel="stylesheet" href="atelier.css?v=32.0">
-<meta name="description" content="トモミの名入れ工房。チームでおそろいのスポーツネームタグや新体操メダル、勝だるまの制作例と販売実績をご紹介します。">
+<link rel="stylesheet" href="works/records.css?v=33.0">
+<link rel="stylesheet" href="atelier.css?v=33.0">
+<meta name="description" content="トモミの名入れ工房。スポーツネームタグや新体操メダル、勝だるま、合格祈願だるまの制作例と、これまでの販売実績をご紹介します。">
 <meta property="og:title" content="tomomi｜トモミの名入れ工房">
 <meta property="og:type" content="website">
-<meta property="og:description" content="おそろいに、一人ずつの名前を。スポーツネームタグ、記念メダル、勝だるまの作品と販売実績。">
+<meta property="og:description" content="おそろいに、一人ずつの名前を。スポーツネームタグ、記念メダル、勝だるま、合格祈願だるまの制作例と工房の販売実績。">
 <meta property="og:image" content="https://aki12hiro14.github.io/yourusername.github.io/craftbook/works/tags-azuki-sample.webp">
 <title>tomomi｜トモミの名入れ工房</title>
 </head>
@@ -62,7 +62,7 @@
     <path d="m16 55 1.9 5.1L23 62l-5.1 1.9L16 69l-1.9-5.1L9 62l5.1-1.9Zm92 0 1.9 5.1L115 62l-5.1 1.9L108 69l-1.9-5.1L101 62l5.1-1.9Z" fill="#ba5738"/>
    </svg>
    <div class="slideNote">
-    <span id="shopCounter">01　/　03</span><span class="thinRule"></span><span id="slideName" aria-live="polite">スポーツネームタグ</span>
+    <span id="shopCounter">01　/　04</span><span class="thinRule"></span><span id="slideName" aria-live="polite">スポーツネームタグ</span>
     <div class="shopArrows">
      <button id="slidePrev" aria-label="前の作品"><svg class="icon" aria-hidden="true"><use href="#sym-back"/></svg></button>
      <button id="slideNext" aria-label="次の作品"><svg class="icon" aria-hidden="true"><use href="#sym-arrow"/></svg></button>
@@ -86,7 +86,7 @@
  <section class="shopWidth catalog" id="collection" aria-labelledby="catalogTitle">
   <div class="catalogIntro">
    <div><div class="eyeline" lang="en">Collection</div><h2 id="catalogTitle">工房の作品</h2></div>
-   <p>作品を選ぶと色やサイズを確認できます。<br>画像は仮名を使った仕上がり見本です。</p>
+   <p>作品を選ぶと色やサイズを確認できます。<br>掲載用にお名前を替えるか、伏せています。</p>
   </div>
   <div class="productGrid" id="productGrid"></div>
  </section>
@@ -252,9 +252,16 @@
   <div class="requestCard">
    <h3>ご相談メモ</h3><p>必要な項目を選ぶと、コメント用の文面ができます。</p>
    <div class="orderFields">
-    <label>作品<select id="itemPick" aria-label="相談する作品"><option>スポーツネームタグ</option><option>新体操メダル</option><option>勝だるま</option></select></label>
-    <label>数量<input id="countPick" inputmode="numeric" type="number" min="1" max="999" step="1" placeholder="未定"></label>
+    <label>作品<select id="itemPick" aria-label="相談する作品"><option>スポーツネームタグ</option><option>新体操メダル</option><option>勝だるま</option><option>合格祈願だるま</option></select></label>
+    <label><span id="countLabel">数量</span><input id="countPick" inputmode="numeric" type="number" min="1" max="999" step="1" placeholder="未定"></label>
     <label>お届け希望日<input id="datePick" type="date"></label>
+   </div>
+   <div id="gokakuOrder" hidden>
+    <label>キーホルダー金具<select id="hardwarePick">
+     <option value="plain">金具なし　1,280円</option>
+     <option value="ring">金具1組付き　1,480円（先着25名様）</option>
+    </select></label>
+    <p>1セットはだるま2体と台座2個です。金具なしは10セット以上で1セット1,000円です。</p>
    </div>
    <label id="useWish" hidden><input type="checkbox" id="addWish"><span id="addWishLabel">裏面「必勝祈願」について相談する</span></label>
    <label class="requestLabel" for="orderCopy">コメント用の文面</label>
@@ -305,14 +312,14 @@
 <section class="homeWorks" aria-labelledby="worksHead">
 <div class="line space"><h2 id="worksHead">印刷実績</h2>
 <a href="#records" class="allRecords line">3MF一覧 <svg class="icon" aria-hidden="true"><use href="#sym-arrow"/></svg></a></div>
-<p class="sampleNotice">見本の名前はすべて仮名です。　<a class="shopJump" href="#sales">販売実績を見る →</a></p>
+<p class="sampleNotice">掲載用にお名前を替えるか、伏せています。　<a class="shopJump" href="#sales">販売実績を見る →</a></p>
 <div class="workPair" id="printedWorks"></div>
 </section>
 </section>
 <section id="records" aria-labelledby="recordsTitle" hidden>
 <div class="pageHead line space"><div><div class="kicker">Bambu Lab A1 mini</div><h1 id="recordsTitle">印刷実績と3MF</h1></div>
 <a class="subBtn" href="#home"><svg class="icon" aria-hidden="true"><use href="#sym-home"/></svg> ホーム</a></div>
-<p class="sampleNotice">見本の名前はすべて仮名です。　<a class="shopJump" href="#sales">販売実績を見る →</a></p>
+<p class="sampleNotice">掲載用にお名前を替えるか、伏せています。　<a class="shopJump" href="#sales">販売実績を見る →</a></p>
 <div class="recordList" id="recordList"></div>
 <div id="fileAccess">
 <p id="linkStatus" role="status"></p>
@@ -320,7 +327,7 @@
 <a id="zipLink" data-source="KoboNote_3MF_2pairs.zip" rel="noreferrer noopener" target="_blank" hidden><svg class="icon" aria-hidden="true"><use href="#sym-save"/></svg> 新体操と勝だるまのZIP</a>
 <button type="button" id="unlink" hidden>この端末の連携を解除</button>
 </div></div>
-<p class="recordFoot">「印刷済み」「販売済み」は作品ごとの実績です。掲載画像は完成イメージです。3MFには再印刷用のデータを記録しています。</p>
+<p class="recordFoot">「印刷済み」「販売済み」は作品ごとの実績です。合格祈願だるまは実物写真、ほかの画像は完成イメージです。3MFには再印刷用のデータを記録しています。</p>
 <a class="up" href="#medals">4競技の完成予想図を見る <svg class="icon" aria-hidden="true"><use href="#sym-arrow"/></svg></a>
 </section>
 <section id="planner" hidden aria-label="2027年の出品計画">
@@ -504,7 +511,7 @@
 <script src="season-data.js?v=27.3"></script>
 <script src="calendar.js?v=29.2"></script>
 <script src="medals/medals.js?v=29.2"></script>
-<script src="works/records.js?v=30.1"></script>
-<script src="atelier.js?v=32.0"></script>
-<script src="reader.js?v=32.0"></script>
+<script src="works/records.js?v=33.0"></script>
+<script src="atelier.js?v=33.0"></script>
+<script src="reader.js?v=33.0"></script>
 </body></html>
