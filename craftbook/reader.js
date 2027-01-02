@@ -60,8 +60,8 @@ async function validate(html){
  const fingerprint=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');
  if(!releases.includes(fingerprint))throw Error('登録済みの工房ノートのHTMLを選んでください。');
 }
-const pages={home:'home',calendar:'planner',plan:'planner',medals:'medals',parts:'medals',weigh:'medals',guide:'guide',book:'bookView',localBook:'localBook'};
-const titles={home:'ホーム',planner:'年間販売工程表',medals:'透かしメダル',guide:'使い方',bookView:'製作ノート',localBook:'ノートの読み込み'};
+const pages={records:'records',gym:'records',daruma:'records',home:'home',calendar:'planner',plan:'planner',medals:'medals',parts:'medals',weigh:'medals',guide:'guide',book:'bookView',localBook:'localBook'};
+const titles={records:'印刷実績と3MF',home:'ホーム',planner:'年間販売工程表',medals:'透かしメダル',guide:'使い方',bookView:'製作ノート',localBook:'ノートの読み込み'};
 let routeSeq=0,forceMonth=false;
 function routeKey(){
  const key=location.hash.slice(1);
@@ -98,7 +98,7 @@ async function route(){
  if(target==='home')homeTasks();
  if(target==='planner')document.dispatchEvent(new CustomEvent('workshop:showCalendar',{detail:forceMonth?{month:current+1}:{}}));
  forceMonth=false;
- const sub=['plan','parts','weigh'].includes(key)?byId(key):null;
+ const sub=['plan','parts','weigh','gym','daruma'].includes(key)?byId(key):null;
  const focus=(sub||visible).querySelector('h1,h2')||visible;
  focus.tabIndex=-1;focus.focus({preventScroll:true});
  if(sub)sub.scrollIntoView({block:'start'});else window.scrollTo(0,0);

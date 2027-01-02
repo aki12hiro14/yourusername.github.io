@@ -26,22 +26,22 @@
 (() => {
  const el=id=>document.getElementById(id);
  const panels=[
-  ['4競技の完成イメージ','collection.webp','sports-medals.jpg','SportsMedals_4.jpg','レンガ色と白の透かしに、ワインレッドの首ひもと銀色の金具を合わせました。レジンを使わない直径60mmの試作案です。',[0,1,2,3]],
-  ['ダンクとスマッシュ','slam-wing.webp','slam-wing.webp','Slam-Wing.webp','バスケットボールとバドミントン。首ひもと金具の取り付けを、拡大して確認できます。',[2,3]],
-  ['シュートとスパイク','spring-sky.webp','spring-sky.webp','Spring-Sky.webp','首ひもを取り付ける前のデザインです。完成案では、ほかの2競技と同じ首ひもを使います。',[0,1]]
+  ['4競技の完成イメージ','レンガ色と白の透かしに、上下とも幅15mmのワインレッドのひもと真鍮の角カンを合わせた案です。直径60mm。レジンは使いません。',[0,1,2,3]],
+  ['シュートとスマッシュ','バスケは足幅を狭め、両手を高く残したシュート直後の姿に。ボールがリングに入る瞬間です。バドミントンは踏み出した足とラケットを対角線に配置しました。',[2,3]],
+  ['キックとスパイク','サッカーは蹴り出す足を水平に伸ばし、バレーは白い上下のユニフォームでスパイクを打つ直前の姿にしました。',[0,1]]
  ];
+ const master='medals/sports-2027.jpg';
  const sports=[['サッカー','SPRING CUP'],['バレーボール','SKY CUP'],['バスケットボール','SLAM CUP'],['バドミントン','WING CUP']];
  const box=el('lightbox');
  const buttons=document.querySelectorAll('[data-pic]');
- let selected=0;
+
  function render(i){
-  selected=i;
-  const [name,small,large,file,memo,ids]=panels[i];
+
+  const [name,memo,ids]=panels[i];
   el('photoIndex').textContent='デザイン見本　0'+(i+1)+' / 03';
   el('photoTitle').textContent=name;el('photoMemo').textContent=memo;
-  el('heroImage').src='medals/'+small;el('heroImage').alt=name;
-  el('savePhoto').querySelector('span').textContent=i===0?'正方形の画像を保存':'この画像を保存';
-  for(const key of ['savePhoto','lightSave']){el(key).href='medals/'+large;el(key).download=file}
+  el('fullSize').dataset.panel=String(i);
+  el('heroImage').alt=name;
   el('sports').replaceChildren(...ids.map(k=>{
    const row=document.createElement('div'),sport=document.createElement('span'),cup=document.createElement('b');
    sport.textContent=sports[k][0];cup.textContent=sports[k][1];
@@ -54,7 +54,8 @@
   link.addEventListener('click',()=>render(0));
  });
  el('fullSize').onclick=()=>{
-  el('bigPic').src='medals/'+panels[selected][2];el('bigPic').alt=panels[selected][0];
+  el('bigPic').src=master;el('bigPic').alt=panels[0][0];
+  el('lightSave').href=master;el('lightSave').download=el('savePhoto').download;
   box.showModal();el('zoomPic').scrollTo(0,0);
  };
  el('lightClose').onclick=()=>box.close();

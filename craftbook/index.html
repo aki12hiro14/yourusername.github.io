@@ -7,16 +7,17 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#18584b">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; frame-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<link rel="stylesheet" href="book.css?v=28.1">
-<link rel="stylesheet" href="calendar.css?v=28.1">
-<link rel="stylesheet" href="medals/medals.css?v=28.1">
+<link rel="stylesheet" href="book.css?v=29.2">
+<link rel="stylesheet" href="calendar.css?v=29.2">
+<link rel="stylesheet" href="medals/medals.css?v=29.2">
+<link rel="stylesheet" href="works/records.css?v=29.2">
 <title>ホーム｜工房ノート</title>
 </head>
 <body>
-<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol viewBox="0 0 24 24" id="sym-logo"><path fill="#18584b" stroke="none" d="M2 3.5 11 7v14L2 17.5zM13 7l9-3.5v14L13 21z"/><path fill="#b66a45" stroke="none" d="m4.6 2.4 7.4 3 7.4-3-7.4-2.2z"/><path stroke="#fff" stroke-width="1.2" d="m5 9 3.5 1.3M5 12l3.5 1.3"/></symbol><symbol viewBox="0 0 24 24" id="sym-home"><path d="M3 10 12 2.7 21 10v10a1 1 0 0 1-1 1h-5.5v-7h-5v7H4a1 1 0 0 1-1-1Z"/></symbol><symbol viewBox="0 0 24 24" id="sym-calendar"><rect x="3" y="4.7" width="18" height="16.5" rx="2.5"/><path d="M7.5 2.7v4m9-4v4M3 9.5h18M7 13h4m0 4h6"/></symbol><symbol viewBox="0 0 24 24" id="sym-medals"><circle cx="12" cy="9" r="6.6"/><path d="m7 13-2 9 7-3.5 7 3.5-2-9M9.3 9l1.8 1.8 3.8-4"/></symbol><symbol viewBox="0 0 24 24" id="sym-book"><path d="M3 3.2c4-.6 7 .1 9 1.6 2-1.5 5-2.2 9-1.6v16c-4-.6-7 .2-9 1.6-2-1.4-5-2.2-9-1.6ZM12 4.8v16M6 8h2m-2 4h2"/></symbol><symbol viewBox="0 0 24 24" id="sym-arrow"><path d="M4.5 12H20m-6-6 6 6-6 6"/></symbol><symbol viewBox="0 0 24 24" id="sym-back"><path d="M20 12H4M10 6l-6 6 6 6"/></symbol><symbol viewBox="0 0 24 24" id="sym-chev"><path d="m9 6 6 6-6 6"/></symbol><symbol viewBox="0 0 24 24" id="sym-help"><circle cx="12" cy="12" r="9.4"/><path d="M9.2 9a2.8 2.8 0 0 1 5.6 0c0 2.4-2.8 2.2-2.8 4.5m0 3.5v.1"/></symbol><symbol viewBox="0 0 24 24" id="sym-save"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol><symbol viewBox="0 0 24 24" id="sym-expand"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol><symbol viewBox="0 0 24 24" id="sym-parts"><rect x="4" y="2" width="16" height="20" rx="2.4"/><path d="M8 6h8M8 11h.2m3.7 0h.2m3.7 0h.2M8 15h.2m3.7 0h.2m3.7 0V18M8 18h.2m3.7 0h.2"/></symbol><symbol viewBox="0 0 24 24" id="sym-upload"><path d="M4 14v6h16v-6m-8 1V3m-5 5 5-5 5 5"/></symbol><symbol viewBox="0 0 24 24" id="sym-close"><path d="m6 6 12 12M6 18 18 6"/></symbol><symbol viewBox="0 0 24 24" id="sym-check"><path d="m5 12 5 5 9-10"/></symbol><symbol viewBox="0 0 24 24" id="sym-next"><path d="m10 6 6 6-6 6"/></symbol></svg>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol viewBox="0 0 24 24" id="sym-logo"><path fill="#18584b" stroke="none" d="M2 3.5 11 7v14L2 17.5zM13 7l9-3.5v14L13 21z"/><path fill="#b66a45" stroke="none" d="m4.6 2.4 7.4 3 7.4-3-7.4-2.2z"/><path stroke="#fff" stroke-width="1.2" d="m5 9 3.5 1.3M5 12l3.5 1.3"/></symbol><symbol viewBox="0 0 24 24" id="sym-home"><path d="M3 10 12 2.7 21 10v10a1 1 0 0 1-1 1h-5.5v-7h-5v7H4a1 1 0 0 1-1-1Z"/></symbol><symbol viewBox="0 0 24 24" id="sym-calendar"><rect x="3" y="4.7" width="18" height="16.5" rx="2.5"/><path d="M7.5 2.7v4m9-4v4M3 9.5h18M7 13h4m0 4h6"/></symbol><symbol viewBox="0 0 24 24" id="sym-medals"><circle cx="12" cy="9" r="6.6"/><path d="m7 13-2 9 7-3.5 7 3.5-2-9M9.3 9l1.8 1.8 3.8-4"/></symbol><symbol viewBox="0 0 24 24" id="sym-book"><path d="M3 3.2c4-.6 7 .1 9 1.6 2-1.5 5-2.2 9-1.6v16c-4-.6-7 .2-9 1.6-2-1.4-5-2.2-9-1.6ZM12 4.8v16M6 8h2m-2 4h2"/></symbol><symbol viewBox="0 0 24 24" id="sym-arrow"><path d="M4.5 12H20m-6-6 6 6-6 6"/></symbol><symbol viewBox="0 0 24 24" id="sym-back"><path d="M20 12H4M10 6l-6 6 6 6"/></symbol><symbol viewBox="0 0 24 24" id="sym-chev"><path d="m9 6 6 6-6 6"/></symbol><symbol viewBox="0 0 24 24" id="sym-help"><circle cx="12" cy="12" r="9.4"/><path d="M9.2 9a2.8 2.8 0 0 1 5.6 0c0 2.4-2.8 2.2-2.8 4.5m0 3.5v.1"/></symbol><symbol viewBox="0 0 24 24" id="sym-save"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol><symbol viewBox="0 0 24 24" id="sym-expand"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol><symbol viewBox="0 0 24 24" id="sym-parts"><rect x="4" y="2" width="16" height="20" rx="2.4"/><path d="M8 6h8M8 11h.2m3.7 0h.2m3.7 0h.2M8 15h.2m3.7 0h.2m3.7 0V18M8 18h.2m3.7 0h.2"/></symbol><symbol viewBox="0 0 24 24" id="sym-upload"><path d="M4 14v6h16v-6m-8 1V3m-5 5 5-5 5 5"/></symbol><symbol viewBox="0 0 24 24" id="sym-close"><path d="m6 6 12 12M6 18 18 6"/></symbol><symbol viewBox="0 0 24 24" id="sym-check"><path d="m5 12 5 5 9-10"/></symbol><symbol viewBox="0 0 24 24" id="sym-next"><path d="m10 6 6 6-6 6"/></symbol><symbol id="sym-printer" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1M9 17.5h6"/></symbol></svg>
 <header class="mast"><div class="wrap line">
 <a href="#home" class="brand" aria-label="工房ノート ホーム"><svg class="icon" aria-hidden="true"><use href="#sym-logo"/></svg> 工房ノート</a>
-<nav class="nav" aria-label="メイン"><a href="#home" data-view="home"><svg class="icon" aria-hidden="true"><use href="#sym-home"/></svg>ホーム</a><a href="#calendar" data-view="calendar"><svg class="icon" aria-hidden="true"><use href="#sym-calendar"/></svg>工程表</a><a href="#medals" data-view="medals"><svg class="icon" aria-hidden="true"><use href="#sym-medals"/></svg>メダル</a><a href="#book" data-view="book"><svg class="icon" aria-hidden="true"><use href="#sym-book"/></svg>製作ノート</a></nav>
+<nav class="nav" aria-label="メイン"><a href="#home" data-view="home"><svg class="icon" aria-hidden="true"><use href="#sym-home"/></svg>ホーム</a><a href="#calendar" data-view="calendar"><svg class="icon" aria-hidden="true"><use href="#sym-calendar"/></svg>工程表</a><a href="#records" data-view="records"><svg class="icon" aria-hidden="true"><use href="#sym-printer"/></svg>印刷実績</a><a href="#medals" data-view="medals"><svg class="icon" aria-hidden="true"><use href="#sym-medals"/></svg>メダル</a><a href="#book" data-view="book"><svg class="icon" aria-hidden="true"><use href="#sym-book"/></svg>製作ノート</a></nav>
 <a class="help" href="#guide"><svg class="icon" aria-hidden="true"><use href="#sym-help"/></svg> 使い方</a>
 </div></header>
 <main class="wrap" id="public">
@@ -41,8 +42,8 @@
 <div id="tasks"></div><p id="saveError" role="status" hidden></p></div>
 </section>
 <article class="featured surface">
-<a class="featureLink" href="#medals"><img src="medals/collection.webp" alt="ワインレッドの首ひもを付けた4競技の透かしメダル" width="900" height="900">
-<div class="featureCopy"><div><div class="kicker">試作ギャラリー　/　完成予想図</div>
+<a class="featureLink" href="#medals"><img src="medals/sports-2027.webp" alt="ワインレッドの首ひもを付けた4競技の透かしメダル" width="810" height="1080">
+<div class="featureCopy"><div><div class="kicker">デザイン案　/　完成予想図</div>
 <h2>4競技の透かしメダル</h2></div><span class="round"><svg class="icon" aria-hidden="true"><use href="#sym-arrow"/></svg></span></div></a>
 </article>
 </div>
@@ -51,6 +52,24 @@
 <a href="#parts"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#sym-parts"/></svg></span><span><b>材料費を計算</b><small>メダルの首ひもと金具</small></span><svg class="icon" aria-hidden="true"><use href="#sym-chev"/></svg></a>
 <a href="#book"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#sym-book"/></svg></span><span><b>製作ノート</b><small id="bookState">手元のノートを開く</small></span><svg class="icon" aria-hidden="true"><use href="#sym-chev"/></svg></a>
 </div>
+<section class="homeWorks" aria-labelledby="worksHead">
+<div class="line space"><h2 id="worksHead">印刷実績</h2>
+<a href="#records" class="allRecords line">3MF一覧 <svg class="icon" aria-hidden="true"><use href="#sym-arrow"/></svg></a></div>
+<div class="workPair" id="printedWorks"></div>
+</section>
+</section>
+<section id="records" aria-labelledby="recordsTitle" hidden>
+<div class="pageHead line space"><div><div class="kicker">Bambu Lab A1 mini</div><h1 id="recordsTitle">印刷実績と3MF</h1></div>
+<a class="subBtn" href="#home"><svg class="icon" aria-hidden="true"><use href="#sym-home"/></svg> ホーム</a></div>
+<div class="recordList" id="recordList"></div>
+<div id="fileAccess">
+<p id="linkStatus" role="status"></p>
+<div class="accessTools">
+<a id="zipLink" data-source="KoboNote_3MF_2pairs.zip" rel="noreferrer noopener" target="_blank" hidden><svg class="icon" aria-hidden="true"><use href="#sym-save"/></svg> 2作品のZIPを開く</a>
+<button type="button" id="unlink" hidden>この端末の連携を解除</button>
+</div></div>
+<p class="recordFoot">「印刷済み」は作品の製作実績です。掲載画像は完成イメージで、3MFは再印刷用に選んだ控えです。</p>
+<a class="up" href="#medals">4競技の完成予想図を見る <svg class="icon" aria-hidden="true"><use href="#sym-arrow"/></svg></a>
 </section>
 <section id="planner" hidden aria-label="2027年の出品計画">
  <div class="annual">
@@ -108,11 +127,11 @@
 </section>
 
 <section id="medals" hidden>
-<div class="line space pageHead"><div><div class="kicker">試作ギャラリー　/　4競技</div>
+<div class="line space pageHead"><div><div class="kicker">完成予想図　/　4競技</div>
 <h1>透かしメダル</h1></div><a class="subBtn" href="#parts"><svg class="icon" aria-hidden="true"><use href="#sym-parts"/></svg> 材料費</a></div>
 <div class="medalShow surface">
 <div class="photoWrap">
-<button id="fullSize" aria-label="メダルの画像を拡大"><img id="heroImage" src="medals/collection.webp" width="900" height="900" alt="4競技の完成予想図"><span><svg class="icon" aria-hidden="true"><use href="#sym-expand"/></svg></span></button>
+<button id="fullSize" aria-label="メダルの画像を拡大"><img id="heroImage" src="medals/sports-2027.webp" width="810" height="1080" alt="4競技の完成予想図"><span><svg class="icon" aria-hidden="true"><use href="#sym-expand"/></svg></span></button>
 </div>
 <div class="photoNote">
 <div id="photoIndex" class="kicker"></div>
@@ -124,7 +143,7 @@
 <button data-pic="2">サッカー・バレー</button>
 </div>
 <p id="photoMemo"></p>
-<a class="primary" id="savePhoto" href="medals/sports-medals.jpg" download="SportsMedals_4.jpg"><svg class="icon" aria-hidden="true"><use href="#sym-save"/></svg> <span>正方形の画像を保存</span></a>
+<a class="primary" id="savePhoto" href="medals/sports-2027.jpg" download="SportsMedals_2027.jpg"><svg class="icon" aria-hidden="true"><use href="#sym-save"/></svg> <span>4競技の画像を保存</span></a>
 <div class="note">架空の大会名を使ったAI完成予想図です。細部や金具の比率は実物と異なります。</div>
 </div></div>
 <div class="partNav"><a href="#parts"><svg class="icon" aria-hidden="true"><use href="#sym-parts"/></svg> 材料と費用</a><a href="#weigh"><svg class="icon" aria-hidden="true"><use href="#sym-check"/></svg> 計量と検品</a></div>
@@ -132,7 +151,7 @@
 <div>
 <div class="kicker">01　/　材料</div>
 <h2>首ひもと金具の準備</h2>
-<p>えんじの平ひもを共通で使います。1枚につき、首に掛ける分と短い取り付けループを合わせて1m用意する想定です。</p>
+<p>上下とも幅15mmのワインレッドの平ひもを使います。下の試算は鉄製の金具を使った場合です。1枚につき、首に掛ける分と短い取り付けループを合わせて1m用意する想定です。</p>
 <label class="count">作る枚数 <input type="number" min="1" max="999" step="1" value="2" inputmode="numeric" id="qty"> 枚</label>
 <table>
 <thead><tr><th scope="col">購入先と規格</th><th scope="col">数量</th><th scope="col">金額</th></tr></thead>
@@ -143,12 +162,12 @@
 </tbody>
 <tfoot><tr><th scope="row">材料費の目安</th><td colspan="2" id="total" aria-live="polite">628円</td></tr></tfoot>
 </table>
-<p class="note">単品価格で1枚314円。送料、糸、メダル本体と工賃は含みません。購入前に単価と在庫をご確認ください。</p>
+<p class="note">鉄製金具で1枚314円。完成予想図の真鍮製角カンは別見積もりです。送料、糸、メダル本体と工賃は含みません。購入前に単価と在庫をご確認ください。</p>
 </div>
 <div class="fit">
 <div class="kicker">02　/　組み立て</div>
 <h2>重さを足すのは、つなぎ目だけ</h2>
-<p>金具は1個<a href="https://item.rakuten.co.jp/auc-ninokin/koki-15x20x3/" target="_blank" rel="noopener noreferrer">公称6g</a>。参考にした新体操の本体は1枚約8〜9gの推定です。金具までで約14〜15g、首ひもとバックルの分が加わります。4競技の重量は未計測です。</p>
+<p>表の鉄製金具は1個<a href="https://item.rakuten.co.jp/auc-ninokin/koki-15x20x3/" target="_blank" rel="noopener noreferrer">公称6g</a>。参考にした新体操の本体は1枚約8〜9gの推定です。金具までで約14〜15g、首ひもとバックルの分が加わります。4競技の重量は未計測です。</p>
 <ol>
 <li><b>金具の上側</b>に首ひもを通し、正面でひねりが出ないように折り返しを縫い留めます。</li>
 <li><b>金具の下側</b>とメダルの長穴に短い平ひもを通し、重ねた部分を裏で縫います。金属が直接樹脂に当たらない長さを取ります。</li>
@@ -161,7 +180,7 @@
 <div>
 <div class="kicker">03　/　計量</div>
 <h2>試作品を量る</h2>
-<p class="note">金具だけ公称値を入れています。実測後に書き換えてください。</p>
+<p class="note">鉄製金具の公称値を入れています。実測後に書き換えてください。</p>
 <div class="weights">
 <label>本体（g）<input id="bodyMass" type="number" min="0" step="any" inputmode="decimal" placeholder="未計測"></label>
 <label>金具（g）<input id="jointMass" type="number" min="0" step="any" inputmode="decimal" value="6"></label>
@@ -180,6 +199,7 @@
 </div>
 </section>
 
+<a href="#gym" class="recordJump line"><svg class="icon" aria-hidden="true"><use href="#sym-printer"/></svg> 印刷済みの新体操メダルと3MFを見る <svg class="icon" aria-hidden="true"><use href="#sym-arrow"/></svg></a>
 <a href="#medals" class="up">メダルの見本に戻る ↑</a>
 </section>
 <section id="localBook" hidden>
@@ -199,6 +219,7 @@
 <div class="pageHead line space"><h1>使い方</h1><a class="subBtn" href="#home"><svg class="icon" aria-hidden="true"><use href="#sym-home"/></svg> ホーム</a></div>
 <div class="guideGrid"><article class="surface pad"><h2>よく使う操作</h2>
 <a href="#home">ホームで今月の作業を確認 <svg class="icon" aria-hidden="true"><use href="#sym-chev"/></svg></a>
+<a href="#records">印刷実績と3MFを確認 <svg class="icon" aria-hidden="true"><use href="#sym-chev"/></svg></a>
 <a href="#calendar">工程表で月を選ぶ <svg class="icon" aria-hidden="true"><use href="#sym-chev"/></svg></a>
 <a href="#medals">見本を拡大・保存 <svg class="icon" aria-hidden="true"><use href="#sym-chev"/></svg></a>
 <a href="#parts">枚数から首ひもの費用を計算 <svg class="icon" aria-hidden="true"><use href="#sym-chev"/></svg></a>
@@ -212,7 +233,8 @@
 <noscript>このページを使うにはJavaScriptを有効にしてください。</noscript>
 <script src="artwork.js"></script>
 <script src="season-data.js?v=27.3"></script>
-<script src="calendar.js?v=28.1"></script>
-<script src="medals/medals.js?v=28.1"></script>
-<script src="reader.js?v=28.1"></script>
+<script src="calendar.js?v=29.2"></script>
+<script src="medals/medals.js?v=29.2"></script>
+<script src="works/records.js?v=29.2"></script>
+<script src="reader.js?v=29.2"></script>
 </body></html>

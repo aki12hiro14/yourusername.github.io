@@ -1,0 +1,100 @@
+/* Keep the small archive directly accessible alongside the workshop's other tools. */
+.homeWorks{margin-top:25px}
+.homeWorks>.line{margin-bottom:10px}
+.homeWorks h2{font-size:21px}
+.allRecords,.recordJump{min-height:44px;font-size:14px;gap:6px;font-weight:650}
+.allRecords .icon,.recordJump .icon{width:18px}
+.workPair,.recordList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.workCard,.record{overflow:hidden;color:var(--ink);min-width:0}
+.workCard{display:grid;grid-template-columns:52% 1fr;align-items:center}
+.workCard:hover{border-color:#81a499}
+.workThumb,.openWork{background:#e9ddd0;overflow:hidden}
+.workThumb{align-self:stretch;aspect-ratio:1.45;width:100%}
+.workThumb img,.openWork img{display:block;width:100%;height:100%;object-fit:cover}
+.gym .workThumb img,.gym .openWork img{object-fit:contain;background:#dfc8b3}
+.daruma .workThumb img{object-position:50% 63%}
+.workCaption{padding:15px 20px}
+.workCaption h3{font-size:20px;margin:12px 0 3px}
+.workCaption p,.workNames{font-weight:650;color:var(--rust);font-size:14px;letter-spacing:.045em}
+.printed,.cardType,.openWork span,.accessTools a{display:inline-flex;align-items:center;justify-content:center}
+.printed{background:#e4f0e9;border-radius:6px;color:var(--pine);font-size:12px;gap:3px;line-height:1.55;padding:4px 9px;font-weight:700;white-space:nowrap}
+.printed .icon{width:15px;height:15px;stroke-width:2.6}
+.cardType,.workVersion{color:var(--muted);font-size:13px;font-weight:650}
+.cardType{gap:2px}
+.cardType .icon{width:15px;height:15px}
+.record{display:flex;flex-direction:column}
+.openWork{position:relative;display:block;padding:0;border:none;width:100%;border-radius:0;aspect-ratio:1.56;cursor:zoom-in}
+.openWork:focus-visible{outline-offset:-4px}
+.daruma .openWork img{object-position:50% 69%}
+.openWork span{position:absolute;right:10px;top:10px;border:1px solid #ffffff30;background:#142920bc;color:#fff;padding:5px 9px;gap:6px;font-size:11px;border-radius:8px}
+.openWork span .icon{width:15px;height:15px}
+.workBody{padding:clamp(16px,2.6vw,28px);display:flex;flex-direction:column;flex:1}
+.workBody h2{margin:14px 0 1px;letter-spacing:.045em}
+.workNames{font-size:15px}
+.workText{line-height:1.8;font-size:15px;margin:13px 0}
+.workSpecs{margin-top:auto;font-size:13px;color:var(--muted);font-weight:550;line-height:1.8}
+.fileRow{border-top:1px solid var(--rule);margin-top:16px;padding-top:15px;font-size:14px}
+.fileRow small{color:var(--muted);font-size:13px}
+.fileRow code{display:block;font:500 13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:0;color:#344b45;overflow-wrap:anywhere;margin:5px 0 13px;user-select:all}
+.copyName{color:var(--pine);width:100%;font-weight:650;background:#f4f8f5;border-color:#d2e4d8}
+#fileAccess{display:flex;gap:14px;align-items:center;justify-content:space-between;margin:20px 0 15px;background:#e6eee8;border-radius:14px;padding:16px 20px;font-size:14px;color:#244e42}
+.accessTools{display:flex;align-items:center;gap:14px;flex-shrink:0}
+.accessTools:has(>a[hidden]){display:none}
+.accessTools a{min-height:44px;gap:6px;font-weight:700}
+.accessTools button{color:#4c665f;font-size:13px;background:none;border-color:#bdcfc5}
+.recordFoot{color:var(--muted);font-size:13px;margin:14px 0 22px}
+.recordJump{margin:10px auto 22px;justify-content:center;text-align:center}
+.featureLink img{aspect-ratio:3/4}
+@media(min-width:801px){
+ .homeGrid{grid-template-columns:1.75fr 1fr}
+ .featureCopy{padding:15px}
+ .featureCopy h2{font-size:clamp(16px,1.85vw,20px)}
+ .mast>.wrap{grid-template-columns:auto minmax(0,1fr) auto}
+ .mast .nav{justify-self:center}
+}
+@media(min-width:801px) and (max-width:1050px){
+ .mast .nav a{padding:8px;gap:5px;font-size:13px}
+ .mast .nav{gap:1px}
+ .brand{font-size:19px}.brand .icon{width:27px}
+ .workCard{grid-template-columns:48% 1fr}
+ .workCaption{padding:10px 14px}
+ .workCaption h3{font-size:17px}
+ .workThumb{aspect-ratio:auto}
+ .featureCopy .round{display:none}
+}
+@media(max-width:800px){
+ .homeWorks{order:3;margin:0 0 18px}
+ .homeWorks>.line{margin-bottom:6px}
+ .homeWorks h2{font-size:18px}
+ .featured{order:4}
+ .workPair{gap:11px}
+ .workCard{display:block;border-radius:14px}
+ .workThumb{aspect-ratio:1.4}
+ .workCaption{padding:11px 12px 13px}
+ .workCaption h3{font-size:clamp(15px,3vw,18px);margin-top:8px}
+ .workCaption p{font-size:12px;letter-spacing:.015em}
+ .workCaption .line{gap:3px}
+ .cardType,.workCaption .printed{font-size:11px}
+ .workCaption .printed{padding:2px 6px}
+ .workCaption .printed .icon{width:13px}
+ .cardType{gap:1px}
+ .cardType .icon{height:13px;width:13px}
+ .recordList{grid-template-columns:1fr;gap:20px}
+ #records{max-width:550px;margin:auto}
+ .openWork{aspect-ratio:auto}
+ .openWork img{height:auto}
+ .openWork span{font-size:10px;padding:4px 7px;top:7px;right:7px}
+ .workBody h2{margin-top:9px}
+ #fileAccess{display:block;padding:14px}
+ .accessTools{flex-wrap:wrap;gap:4px 10px;justify-content:space-between;margin-top:9px;font-size:13px}
+ .accessTools button{font-size:12px;padding:6px 9px}
+ .recordJump{font-size:13px}
+}
+@media(max-width:370px){
+ .workPair{gap:8px}
+ .workCaption{padding:9px}
+ .workCaption .printed{padding:2px 4px;font-size:10px}
+ .workCaption p{font-size:11px}
+ #records h1{font-size:22px}
+ .recordJump{font-size:12px}
+}
