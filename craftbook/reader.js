@@ -60,8 +60,8 @@ async function validate(html){
  const fingerprint=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');
  if(!releases.includes(fingerprint))throw Error('登録済みの工房ノートのHTMLを選んでください。');
 }
-const pages={records:'records',gym:'records',daruma:'records',tags:'records',home:'home',calendar:'planner',plan:'planner',medals:'medals',parts:'medals',weigh:'medals',guide:'guide',book:'bookView',localBook:'localBook'};
-const titles={records:'印刷実績と3MF',home:'ホーム',planner:'年間販売工程表',medals:'透かしメダル',guide:'使い方',bookView:'製作ノート',localBook:'ノートの読み込み'};
+const pages={studio:'studio',collection:'home',sales:'home',message:'home',order:'home',records:'records',gym:'records',daruma:'records',tags:'records',home:'home',calendar:'planner',plan:'planner',medals:'medals',parts:'medals',weigh:'medals',guide:'guide',book:'bookView',localBook:'localBook'};
+const titles={studio:'工房ノート',records:'印刷実績と3MF',home:'ホーム',planner:'年間販売工程表',medals:'透かしメダル',guide:'使い方',bookView:'製作ノート',localBook:'ノートの読み込み'};
 let routeSeq=0,forceMonth=false;
 function routeKey(){
  const key=location.hash.slice(1);
@@ -84,6 +84,9 @@ async function route(){
  }
  if(seq!==routeSeq)return;
  if(byId('lightbox').open)byId('lightbox').close();
+ if(byId('workPopup').open)byId('workPopup').close();
+ document.body.classList.toggle('storefront',target==='home');
+ document.dispatchEvent(new CustomEvent('atelier:show',{detail:{key}}));
  const active=target==='planner'?'calendar':target==='localBook'||target==='bookView'?'book':target;
  const visible=byId(target);
  for(const panel of new Set(Object.values(pages)))byId(panel).hidden=panel!==target;
@@ -93,12 +96,12 @@ async function route(){
   if(link.dataset.view===active)link.setAttribute('aria-current','page');
   else link.removeAttribute('aria-current');
  });
- document.title=titles[target]+'｜工房ノート';
+ document.title=target==='home'?'tomomi｜トモミの名入れ工房':titles[target]+'｜tomomi';
  cacheUI();
- if(target==='home')homeTasks();
+ if(target==='studio')homeTasks();
  if(target==='planner')document.dispatchEvent(new CustomEvent('workshop:showCalendar',{detail:forceMonth?{month:current+1}:{}}));
  forceMonth=false;
- const sub=['plan','parts','weigh','gym','daruma','tags'].includes(key)?byId(key):null;
+ const sub=['collection','sales','message','order','plan','parts','weigh','gym','daruma','tags'].includes(key)?byId(key):null;
  const focus=(sub||visible).querySelector('h1,h2')||visible;
  focus.tabIndex=-1;focus.focus({preventScroll:true});
  if(sub)sub.scrollIntoView({block:'start'});else window.scrollTo(0,0);
@@ -116,7 +119,7 @@ document.addEventListener('click',event=>{
 window.addEventListener('hashchange',route);
 window.addEventListener('storage',event=>{
  if(event.key===cacheId)cacheUI();
- if(event.key?.startsWith('workshop:calendar:')&&routeKey()==='home')homeTasks();
+ if(event.key?.startsWith('workshop:calendar:')&&routeKey()==='studio')homeTasks();
 });
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 window.addEventListener('message',event=>{

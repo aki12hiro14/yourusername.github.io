@@ -13,18 +13,266 @@
 <link rel="stylesheet" href="calendar.css?v=29.2">
 <link rel="stylesheet" href="medals/medals.css?v=29.2">
 <link rel="stylesheet" href="works/records.css?v=30.1">
-<title>ホーム｜工房ノート</title>
+<link rel="stylesheet" href="atelier.css?v=32.0">
+<meta name="description" content="トモミの名入れ工房。チームでおそろいのスポーツネームタグや新体操メダル、勝だるまの制作例と販売実績をご紹介します。">
+<meta property="og:title" content="tomomi｜トモミの名入れ工房">
+<meta property="og:type" content="website">
+<meta property="og:description" content="おそろいに、一人ずつの名前を。スポーツネームタグ、記念メダル、勝だるまの作品と販売実績。">
+<meta property="og:image" content="https://aki12hiro14.github.io/yourusername.github.io/craftbook/works/tags-azuki-sample.webp">
+<title>tomomi｜トモミの名入れ工房</title>
 </head>
-<body>
-<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol viewBox="0 0 24 24" id="sym-home"><path d="M3 10 12 2.7 21 10v10a1 1 0 0 1-1 1h-5.5v-7h-5v7H4a1 1 0 0 1-1-1Z"/></symbol><symbol viewBox="0 0 24 24" id="sym-calendar"><rect x="3" y="4.7" width="18" height="16.5" rx="2.5"/><path d="M7.5 2.7v4m9-4v4M3 9.5h18M7 13h4m0 4h6"/></symbol><symbol viewBox="0 0 24 24" id="sym-medals"><circle cx="12" cy="9" r="6.6"/><path d="m7 13-2 9 7-3.5 7 3.5-2-9M9.3 9l1.8 1.8 3.8-4"/></symbol><symbol viewBox="0 0 24 24" id="sym-book"><path d="M3 3.2c4-.6 7 .1 9 1.6 2-1.5 5-2.2 9-1.6v16c-4-.6-7 .2-9 1.6-2-1.4-5-2.2-9-1.6ZM12 4.8v16M6 8h2m-2 4h2"/></symbol><symbol viewBox="0 0 24 24" id="sym-arrow"><path d="M4.5 12H20m-6-6 6 6-6 6"/></symbol><symbol viewBox="0 0 24 24" id="sym-back"><path d="M20 12H4M10 6l-6 6 6 6"/></symbol><symbol viewBox="0 0 24 24" id="sym-chev"><path d="m9 6 6 6-6 6"/></symbol><symbol viewBox="0 0 24 24" id="sym-help"><circle cx="12" cy="12" r="9.4"/><path d="M9.2 9a2.8 2.8 0 0 1 5.6 0c0 2.4-2.8 2.2-2.8 4.5m0 3.5v.1"/></symbol><symbol viewBox="0 0 24 24" id="sym-save"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol><symbol viewBox="0 0 24 24" id="sym-expand"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol><symbol viewBox="0 0 24 24" id="sym-parts"><rect x="4" y="2" width="16" height="20" rx="2.4"/><path d="M8 6h8M8 11h.2m3.7 0h.2m3.7 0h.2M8 15h.2m3.7 0h.2m3.7 0V18M8 18h.2m3.7 0h.2"/></symbol><symbol viewBox="0 0 24 24" id="sym-upload"><path d="M4 14v6h16v-6m-8 1V3m-5 5 5-5 5 5"/></symbol><symbol viewBox="0 0 24 24" id="sym-close"><path d="m6 6 12 12M6 18 18 6"/></symbol><symbol viewBox="0 0 24 24" id="sym-check"><path d="m5 12 5 5 9-10"/></symbol><symbol viewBox="0 0 24 24" id="sym-next"><path d="m10 6 6 6-6 6"/></symbol><symbol id="sym-printer" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1M9 17.5h6"/></symbol></svg>
-<header class="mast"><div class="wrap line">
+<body class="storefront">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="shop-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v1"/></symbol><symbol viewBox="0 0 24 24" id="sym-home"><path d="M3 10 12 2.7 21 10v10a1 1 0 0 1-1 1h-5.5v-7h-5v7H4a1 1 0 0 1-1-1Z"/></symbol><symbol viewBox="0 0 24 24" id="sym-calendar"><rect x="3" y="4.7" width="18" height="16.5" rx="2.5"/><path d="M7.5 2.7v4m9-4v4M3 9.5h18M7 13h4m0 4h6"/></symbol><symbol viewBox="0 0 24 24" id="sym-medals"><circle cx="12" cy="9" r="6.6"/><path d="m7 13-2 9 7-3.5 7 3.5-2-9M9.3 9l1.8 1.8 3.8-4"/></symbol><symbol viewBox="0 0 24 24" id="sym-book"><path d="M3 3.2c4-.6 7 .1 9 1.6 2-1.5 5-2.2 9-1.6v16c-4-.6-7 .2-9 1.6-2-1.4-5-2.2-9-1.6ZM12 4.8v16M6 8h2m-2 4h2"/></symbol><symbol viewBox="0 0 24 24" id="sym-arrow"><path d="M4.5 12H20m-6-6 6 6-6 6"/></symbol><symbol viewBox="0 0 24 24" id="sym-back"><path d="M20 12H4M10 6l-6 6 6 6"/></symbol><symbol viewBox="0 0 24 24" id="sym-chev"><path d="m9 6 6 6-6 6"/></symbol><symbol viewBox="0 0 24 24" id="sym-help"><circle cx="12" cy="12" r="9.4"/><path d="M9.2 9a2.8 2.8 0 0 1 5.6 0c0 2.4-2.8 2.2-2.8 4.5m0 3.5v.1"/></symbol><symbol viewBox="0 0 24 24" id="sym-save"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol><symbol viewBox="0 0 24 24" id="sym-expand"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol><symbol viewBox="0 0 24 24" id="sym-parts"><rect x="4" y="2" width="16" height="20" rx="2.4"/><path d="M8 6h8M8 11h.2m3.7 0h.2m3.7 0h.2M8 15h.2m3.7 0h.2m3.7 0V18M8 18h.2m3.7 0h.2"/></symbol><symbol viewBox="0 0 24 24" id="sym-upload"><path d="M4 14v6h16v-6m-8 1V3m-5 5 5-5 5 5"/></symbol><symbol viewBox="0 0 24 24" id="sym-close"><path d="m6 6 12 12M6 18 18 6"/></symbol><symbol viewBox="0 0 24 24" id="sym-check"><path d="m5 12 5 5 9-10"/></symbol><symbol viewBox="0 0 24 24" id="sym-next"><path d="m10 6 6 6-6 6"/></symbol><symbol id="sym-printer" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1M9 17.5h6"/></symbol></svg>
+<header class="shopHeader" id="shopTop">
+ <div class="shopWidth shopBar">
+  <a href="#home" class="shopLogo" aria-label="tomomi 名入れ工房 ホーム"><img src="brand/tomomi.svg" alt="tomomi" width="165" height="33"><span>名入れ工房</span></a>
+  <nav id="shopNav" aria-label="工房のご案内">
+   <a href="#home">ホーム</a><a href="#sales">販売実績</a><a href="#collection">作品一覧</a><a href="#message">勝だるま</a><a href="#order">ご注文の流れ</a>
+  </nav>
+  <a class="studioLink" href="#studio"><svg class="icon" aria-hidden="true"><use href="#sym-book"/></svg>工房ノート</a>
+  <button type="button" class="menuToggle" id="toggleMenu" aria-expanded="false" aria-controls="shopNav" aria-label="メニューを開く"><span></span><span></span></button>
+ </div>
+</header>
+<header class="mast" id="studioTop"><div class="wrap line">
 <a href="#home" class="brand" aria-label="tomomi 工房ノート ホーム"><img src="brand/tomomi.svg" width="165" height="33" alt="tomomi"><span>工房ノート</span></a>
-<nav class="nav" aria-label="メイン"><a href="#home" data-view="home"><svg class="icon" aria-hidden="true"><use href="#sym-home"/></svg>ホーム</a><a href="#calendar" data-view="calendar"><svg class="icon" aria-hidden="true"><use href="#sym-calendar"/></svg>工程表</a><a href="#records" data-view="records"><svg class="icon" aria-hidden="true"><use href="#sym-printer"/></svg>印刷実績</a><a href="#medals" data-view="medals"><svg class="icon" aria-hidden="true"><use href="#sym-medals"/></svg>メダル</a><a href="#book" data-view="book"><svg class="icon" aria-hidden="true"><use href="#sym-book"/></svg>製作ノート</a></nav>
+<nav class="nav" aria-label="メイン"><a href="#studio" data-view="studio"><svg class="icon" aria-hidden="true"><use href="#sym-home"/></svg>工房</a><a href="#calendar" data-view="calendar"><svg class="icon" aria-hidden="true"><use href="#sym-calendar"/></svg>工程表</a><a href="#records" data-view="records"><svg class="icon" aria-hidden="true"><use href="#sym-printer"/></svg>印刷実績</a><a href="#medals" data-view="medals"><svg class="icon" aria-hidden="true"><use href="#sym-medals"/></svg>メダル</a><a href="#book" data-view="book"><svg class="icon" aria-hidden="true"><use href="#sym-book"/></svg>製作ノート</a></nav>
 <a class="help" href="#guide"><svg class="icon" aria-hidden="true"><use href="#sym-help"/></svg> 使い方</a>
 </div></header>
 <main class="wrap" id="public">
-<section id="home" aria-label="ホーム">
-<div class="line space pageHead"><h1>ホーム</h1><div id="todayText"></div></div>
+<section id="home" aria-label="トモミの名入れ工房">
+ <div class="shopWidth shopHero">
+  <div class="introCopy">
+   <div class="eyeline" lang="en">Personalized gifts</div>
+   <h1>おそろいに、<br><span>一人ずつ<svg viewBox="0 0 212 13" fill="none" aria-hidden="true" preserveAspectRatio="none"><path d="M2 11Q96 -2 209 6Q101 3 2 12Z" fill="#bd633d" stroke="#bd633d" stroke-width="1.8" stroke-linejoin="round"/></svg></span>の名前を。</h1>
+   <p>毎日使うバッグの目印に。仲間と過ごした日の記念に。<br class="wideOnly">名前やチームの合言葉を、立体の文字に仕立てます。</p>
+   <div class="introActions"><a href="#collection" class="shopButton">作品を見る <svg class="icon down" aria-hidden="true"><use href="#sym-arrow"/></svg></a>
+    <a href="#sales" class="inkLink">販売実績を見る <svg class="icon" aria-hidden="true"><use href="#sym-arrow"/></svg></a></div>
+  </div>
+  <div class="showcase" aria-label="作品のスライド" role="region">
+   <button class="photoStage" id="featureOpen" aria-label="作品の詳細を開く">
+    <img id="coverPhoto" src="works/tags-azuki-sample.webp" alt="小豆色のバレーボールタグの見本" width="1254" height="1254" fetchpriority="high">
+   </button>
+   <svg class="studioSeal" viewBox="0 0 124 124" aria-hidden="true">
+    <circle cx="62" cy="62" r="60" fill="#fffaf0"/><circle cx="62" cy="62" r="55" fill="none" stroke="#b95a36" stroke-width=".9"/>
+    <path d="M18 62a44 44 0 1 1 88 0a44 44 0 1 1-88 0" id="stamp-circle" fill="none"/>
+    <text fill="#a54729" font-size="10.3" font-weight="700" letter-spacing="2.1" text-anchor="middle" font-family="Arial,sans-serif">
+     <textPath href="#stamp-circle" startOffset="25%">TOMOMI</textPath><textPath href="#stamp-circle" startOffset="75%">NAME ATELIER</textPath>
+    </text>
+    <image href="brand/tomomi-mark.svg" x="37" y="35" width="50" height="50"/>
+    <path d="m16 55 1.9 5.1L23 62l-5.1 1.9L16 69l-1.9-5.1L9 62l5.1-1.9Zm92 0 1.9 5.1L115 62l-5.1 1.9L108 69l-1.9-5.1L101 62l5.1-1.9Z" fill="#ba5738"/>
+   </svg>
+   <div class="slideNote">
+    <span id="shopCounter">01　/　03</span><span class="thinRule"></span><span id="slideName" aria-live="polite">スポーツネームタグ</span>
+    <div class="shopArrows">
+     <button id="slidePrev" aria-label="前の作品"><svg class="icon" aria-hidden="true"><use href="#sym-back"/></svg></button>
+     <button id="slideNext" aria-label="次の作品"><svg class="icon" aria-hidden="true"><use href="#sym-arrow"/></svg></button>
+    </div>
+   </div>
+  </div>
+ </div>
+ <section id="sales" class="saleBand" aria-labelledby="salesTitle">
+  <div class="shopWidth caseGrid">
+   <div class="casesHead"><div class="eyeline" lang="en">Orders</div><h2 id="salesTitle">販売実績</h2></div>
+   <article class="saleLine">
+    <div class="saleText"><h3>バレーボールチームの名入れ</h3><p>名入れ17枚と合言葉入り4枚を、<br>小豆色でそろえました。</p></div>
+    <div class="saleNumber"><strong>21</strong>枚</div>
+   </article>
+   <article class="saleLine">
+    <div class="saleText"><h3>卒団・卒部記念のセット</h3><p>スポーツネームタグを<br>4枚ひと組でご注文いただきました。</p></div>
+    <div class="saleNumber"><strong>4</strong>枚</div>
+   </article>
+  </div>
+ </section>
+ <section class="shopWidth catalog" id="collection" aria-labelledby="catalogTitle">
+  <div class="catalogIntro">
+   <div><div class="eyeline" lang="en">Collection</div><h2 id="catalogTitle">工房の作品</h2></div>
+   <p>作品を選ぶと色やサイズを確認できます。<br>画像は仮名を使った仕上がり見本です。</p>
+  </div>
+  <div class="productGrid" id="productGrid"></div>
+ </section>
+ <section class="messageArea" id="message" aria-labelledby="messageTitle">
+  <div class="shopWidth messageGrid">
+   <div class="msgHeading">
+    <div class="eyeline" lang="en">Daruma</div>
+    <h2 id="messageTitle">おもてに名前。<br>うらに、応援のひとこと。</h2>
+    <p>試合前に、そっと裏返して読めるように。<br>勝だるまの背中に、黄色い文字で願いを込めます。</p>
+   </div>
+   <div class="ddDisplay">
+    <div id="ddFrame">
+     <img id="ddFace" width="1254" height="1254" loading="lazy" src="works/daruma-pair.webp" alt="はちまきと花飾りの勝だるまの表面見本" hidden>
+     <div id="ddBack"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" lang="ja" role="img" aria-label="勝だるまの裏面、黄色い縦書きの見本">
+  <defs>
+    <linearGradient id="dback-paper" x2=".84" y2="1">
+      <stop stop-color="#fffcf4"/><stop offset=".49" stop-color="#f5e9d5"/><stop offset="1" stop-color="#e7cfac"/>
+    </linearGradient>
+    <pattern id="dback-weave" patternUnits="userSpaceOnUse" width="190" height="68" patternTransform="rotate(15)">
+      <path d="M0 3Q70 4 118 3T190 3M0 12Q50 11 120 12T190 12M0 44Q66 41 115 44T190 44M0 62H190" fill="none" stroke="#966240" stroke-width="1.5" opacity=".05"/>
+      <path d="M0 6H190M0 10H190M0 25Q30 25 90 26T190 25M0 31Q36 33 100 31T190 31M0 47H190" fill="none" stroke="#fff" stroke-width="2" opacity=".15"/>
+    </pattern>
+    <linearGradient id="dback-gilt" x1=".28" y1="0" x2=".61" y2="1">
+      <stop stop-color="#fff07b"/><stop offset=".32" stop-color="#ffda2f"/><stop offset=".76" stop-color="#ffcf1b"/><stop offset="1" stop-color="#ffc313"/>
+    </linearGradient>
+    <radialGradient id="dback-face" cx=".34" cy=".18" r=".89">
+      <stop stop-color="#b33538"/><stop offset=".6" stop-color="#9d242a"/><stop offset=".92" stop-color="#8c1b20"/><stop offset="1" stop-color="#7a1719"/>
+    </radialGradient>
+    <linearGradient id="dback-wall">
+      <stop stop-color="#8c2d25"/><stop offset=".1" stop-color="#772017"/><stop offset=".23" stop-color="#501008"/><stop offset=".47" stop-color="#5d110f"/><stop offset=".73" stop-color="#490e09"/><stop offset=".86" stop-color="#6a170f"/><stop offset="1" stop-color="#4f0e04"/>
+    </linearGradient>
+    <linearGradient id="dback-lip" x1=".35" y1=".03" x2=".62" y2="1">
+      <stop stop-color="#f68372"/><stop offset=".46" stop-color="#c54741"/><stop offset="1" stop-color="#681007"/>
+    </linearGradient>
+    <pattern id="dback-strand" width="8" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-36)">
+      <path d="M0 1H8M0 4.6H8" stroke="#4d060c" stroke-width="1" opacity=".27"/>
+      <path d="M0 2.2H8M0 5.9H8" stroke="#fad2b0" stroke-width=".85" opacity=".21"/>
+    </pattern>
+    <pattern id="dback-sides" width="9" height="3.4" patternUnits="userSpaceOnUse">
+      <path d="M0 1H9" stroke="#bf4731" stroke-width="1" opacity=".22"/>
+    </pattern>
+    <linearGradient id="dback-steel" x1="0" y1="0" x2=".92" y2=".14">
+      <stop stop-color="#3b2821"/><stop offset=".13" stop-color="#90897e"/><stop offset=".21" stop-color="#fffdf7"/>
+      <stop offset=".28" stop-color="#efebe0"/><stop offset=".47" stop-color="#b7a896"/><stop offset=".56" stop-color="#fefdfa"/>
+      <stop offset=".72" stop-color="#eee9e2"/><stop offset=".87" stop-color="#9d897a"/><stop offset="1" stop-color="#564033"/>
+    </linearGradient>
+    <linearGradient id="dback-wire" x1="0" y1="0" x2=".83" y2="1">
+      <stop stop-color="#fdfbf6"/><stop offset=".17" stop-color="#a98e77"/><stop offset=".24" stop-color="#fefaef"/>
+      <stop offset=".33" stop-color="#e2d8ce"/><stop offset=".48" stop-color="#79604b"/><stop offset=".59" stop-color="#fffcfa"/>
+      <stop offset=".72" stop-color="#ece6dd"/><stop offset=".83" stop-color="#92816f"/><stop offset="1" stop-color="#c3a784"/>
+    </linearGradient>
+    <linearGradient id="dback-link" x1="0" y1="0" x2=".4" y2="1">
+      <stop stop-color="#72533e"/><stop offset=".19" stop-color="#ede1d1"/><stop offset=".36" stop-color="#fffefc"/>
+      <stop offset=".56" stop-color="#bcaf9f"/><stop offset=".72" stop-color="#523021"/><stop offset=".87" stop-color="#b08a74"/><stop offset="1" stop-color="#392015"/>
+    </linearGradient>
+    <filter id="dback-wide" x="-60%" y="-55%" width="235%" height="245%"><feGaussianBlur stdDeviation="21"/></filter>
+    <filter id="dback-soft" x="-55%" y="-45%" width="220%" height="208%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="dback-mid" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3"/></filter>
+    <path id="dback-outline" d="M-63 4C-69-40-46-78 0-78S69-40 63 4C214 38 268 183 292 333C314 482 249 583 163 646Q154 653 142 654Q0 660-142 654Q-154 653-163 646C-249 583-314 482-292 333C-268 183-214 38-63 4Z"/>
+    <clipPath id="dback-clip"><use href="#dback-outline"/></clipPath>
+    <path id="dback-lock" d="M-30-198L-54-235C-94-324 68-334 58-254C56-232 43-217 32-198"/>
+    <path id="dback-swivel" d="M-37-126Q-49-67 0-70Q49-67 37-126Z"/>
+    <path id="dback-hardware" d="M-53-211Q-76-250-63-278Q-48-314 1-314Q67-314 67-259Q65-238 45-207L74-206Q85-205 85-193Q85-183 69-183L35-185L32-132Q56-113 43-79Q32-59 0-59T-47-84Q-52-108-35-125L-35-183Z M-35-216Q-94-298 0-298Q69-298 36-216Z M-20-98Q0-70 20-98Z" fill-rule="evenodd"/>
+    <g id="dback-clasp">
+      <use href="#dback-hardware" fill="#633314" transform="translate(13 25)" opacity=".36" filter="url(#dback-wide)"/>
+      <g fill="none" stroke-linejoin="round">
+        <g stroke="#60432f" stroke-width="25" transform="translate(1 6)">
+          <use href="#dback-lock"/><use href="#dback-swivel"/>
+        </g>
+        <g stroke="url(#dback-wire)" stroke-width="20">
+          <use href="#dback-lock"/><use href="#dback-swivel"/>
+        </g>
+        <g stroke="white" stroke-width="4" opacity=".84" transform="translate(-2 -4)">
+          <use href="#dback-lock"/><use href="#dback-swivel"/>
+        </g>
+      </g>
+      <g stroke="#6d5743" stroke-width="2" fill="url(#dback-steel)">
+        <path d="M30-215H68Q83-215 83-202Q82-188 69-188H26Z" transform="translate(1 6)" fill="#705340"/>
+        <path d="M30-215H68Q83-215 83-202Q82-188 69-188H26Z"/>
+        <rect x="-26" y="-156" width="52" height="48" rx="9"/>
+        <path d="M-41-213Q0-196 41-213L28-156Q28-145 21-145Q0-149-21-145Q-27-145-28-156Z"/>
+        <path d="M-33-161Q0-167 33-161V-144Q0-151-33-144Z"/>
+        <path d="M-33-157Q-1-163 33-157" fill="none" stroke="#fff" stroke-width="3"/>
+        <ellipse cy="-187" rx="12" ry="10" fill="url(#dback-wire)"/>
+        <ellipse cy="-187" rx="6" ry="5" fill="#6c5543"/>
+        <path d="M-52-222L-34-232M-48-218L-30-228M36-222L55-214" fill="none" stroke-width="4"/>
+      </g>
+    </g>
+    <path id="dback-ring" d="M-8-10Q-4-128 15-124Q29-121 23-92" fill="none" stroke-linecap="round"/>
+    <g id="dback-body">
+      <use href="#dback-outline" transform="translate(11 63)" fill="#703615" opacity=".42" filter="url(#dback-wide)"/>
+      <use href="#dback-outline" transform="translate(3 47)" fill="#491d0f" opacity=".55" filter="url(#dback-soft)"/>
+      <use href="#dback-outline" transform="translate(1 36)" fill="url(#dback-wall)"/>
+      <use href="#dback-outline" transform="translate(1 36)" fill="url(#dback-sides)"/>
+      <use href="#dback-outline" fill="url(#dback-face)"/>
+      <use href="#dback-outline" fill="url(#dback-strand)"/>
+      <g clip-path="url(#dback-clip)" fill="none">
+        <use href="#dback-outline" stroke="#690914" stroke-width="35" opacity=".5"/>
+        <use href="#dback-outline" stroke="#cc5352" stroke-width="31" opacity=".52"/>
+        <use href="#dback-outline" stroke="#7c0d13" stroke-width="28" opacity=".57"/>
+        <use href="#dback-outline" stroke="#e36258" stroke-width="24" opacity=".4"/>
+        <use href="#dback-outline" stroke="#7a1012" stroke-width="21" opacity=".65"/>
+        <use href="#dback-outline" stroke="#e4705e" stroke-width="16" opacity=".34"/>
+        <use href="#dback-outline" stroke="#6b0607" stroke-width="11" opacity=".53"/>
+        <use href="#dback-outline" stroke="url(#dback-lip)" stroke-width="7" opacity=".65"/>
+      </g>
+      <g transform="translate(0 -23)">
+        <circle r="44" fill="none" stroke="#6e0a10" stroke-width="12" opacity=".42"/>
+        <circle r="45" fill="none" stroke="#ca5552" stroke-width="2.7" opacity=".45"/>
+        <circle r="39" fill="none" stroke="#cd4b41" stroke-width="2.6" opacity=".44"/>
+        <circle r="34" fill="#4c0508" stroke="#6e1112" stroke-width="4"/>
+        <ellipse cy="8" rx="27" ry="23" fill="#270807"/>
+      </g>
+      <g transform="rotate(10 0 -23)">
+        <use href="#dback-ring" stroke="#280c07" stroke-width="31" transform="translate(8 3)" opacity=".51" filter="url(#dback-mid)"/>
+        <use href="#dback-ring" stroke="#4a3225" stroke-width="28"/>
+        <use href="#dback-ring" stroke="url(#dback-link)" stroke-width="24"/>
+        <use href="#dback-ring" stroke="#4e3624" stroke-width="3"/>
+        <use href="#dback-ring" stroke="url(#dback-link)" stroke-width="4" transform="translate(-7 -4)"/>
+        <use href="#dback-ring" stroke="url(#dback-link)" stroke-width="5" transform="translate(6 -4)" opacity=".95"/>
+      </g>
+    </g>
+  </defs>
+  <rect width="1254" height="1254" fill="url(#dback-paper)"/>
+  <rect width="1254" height="1254" fill="url(#dback-weave)"/>
+  <g font-family="'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic','Noto Sans CJK JP',sans-serif" font-size="129" font-weight="900" text-anchor="middle" fill="url(#dback-gilt)" stroke="#ffd344" stroke-width="2" stroke-linejoin="round">
+    <g transform="translate(337 427) rotate(2.3)">
+      <g stroke="none"><use href="#dback-clasp" transform="translate(21 -44) rotate(19) scale(-1 1)"/><use href="#dback-body"/></g>
+      <text id="dback-left" x="0 0 0 0" y="175 316 457 598">必勝祈願</text>
+    </g>
+    <g transform="translate(914 457) rotate(-1.4)">
+      <g stroke="none"><use href="#dback-clasp" transform="translate(21 -49) rotate(9)"/><use href="#dback-body"/></g>
+      <text id="dback-right" x="0 0 0 0" y="175 316 457 598">七転八起</text>
+    </g>
+  </g>
+</svg>
+</div>
+    </div>
+    <div class="ddSwitch" role="group" aria-label="だるまの表裏">
+     <button data-side="front" aria-pressed="false">表面</button>
+     <button data-side="back" aria-pressed="true">裏面のデザイン案</button>
+    </div>
+   </div>
+   <div class="msgChoices">
+    <h3>贈りたい言葉を選ぶ</h3>
+    <div id="wishes" role="group" aria-label="裏面の言葉を選択">
+     <button aria-pressed="true">必勝祈願</button><button aria-pressed="false">合格祈願</button><button aria-pressed="false">七転八起</button><button aria-pressed="false">目標達成</button><button aria-pressed="false">大願成就</button><button aria-pressed="false">全力勝負</button>
+    </div>
+    <p class="msgHelp" id="wishNote" role="status">左は「必勝祈願」、右は「七転八起」。裏面は試作前のデザイン案です。</p>
+    <a href="#order" class="inkLink" id="wishRequest">「必勝祈願」で相談文を作る <svg class="icon" aria-hidden="true"><use href="#sym-arrow"/></svg></a>
+   </div>
+  </div>
+ </section>
+ <section class="shopWidth ordering" id="order" aria-labelledby="orderTitle">
+  <div>
+   <div class="eyeline" lang="en">How to order</div><h2 id="orderTitle">ご注文の流れ</h2>
+   <ol class="orderList">
+    <li><h3>ご希望をお知らせください</h3><p>作品の種類、数量、お届け希望日をメルカリの出品ページでご相談ください。</p></li>
+    <li><h3>仕様とお見積もりを確認</h3><p>競技や色、金具の有無を伺い、価格と納期を確認します。名入れの詳細は購入後の取引メッセージで伺います。</p></li>
+    <li><h3>一つずつ制作して、発送</h3><p>文字の並びや色を確かめてから3Dプリンターで造形し、仕上がりを確認してお送りします。</p></li>
+   </ol>
+  </div>
+  <div class="requestCard">
+   <h3>ご相談メモ</h3><p>必要な項目を選ぶと、コメント用の文面ができます。</p>
+   <div class="orderFields">
+    <label>作品<select id="itemPick" aria-label="相談する作品"><option>スポーツネームタグ</option><option>新体操メダル</option><option>勝だるま</option></select></label>
+    <label>数量<input id="countPick" inputmode="numeric" type="number" min="1" max="999" step="1" placeholder="未定"></label>
+    <label>お届け希望日<input id="datePick" type="date"></label>
+   </div>
+   <label id="useWish" hidden><input type="checkbox" id="addWish"><span id="addWishLabel">裏面「必勝祈願」について相談する</span></label>
+   <label class="requestLabel" for="orderCopy">コメント用の文面</label>
+   <textarea readonly id="orderCopy" rows="4"></textarea>
+   <button class="shopButton" id="copyMemo"><svg class="icon" aria-hidden="true"><use href="#shop-copy"/></svg>相談文をコピー</button>
+   <p id="copyNotice" role="status">このページからは送信されません。公開コメントに個人名やチーム名は書かないでください。</p>
+  </div>
+ </section>
+ <footer class="shopFoot"><div class="shopWidth">
+  <a href="#home" aria-label="tomomiのホームへ"><img src="brand/tomomi.svg" width="145" height="29" alt="tomomi"></a>
+  <small>© tomomi 名入れ工房</small>
+  <a href="#studio">工房ノート</a>
+  <a href="#home">ページ上部へ <svg class="icon" aria-hidden="true"><use href="#sym-arrow"/></svg></a>
+ </div></footer>
+</section>
+
+<section id="studio" hidden aria-label="工房ノート">
+<div class="line space pageHead"><h1>工房ノート</h1><div id="todayText"></div></div>
 <div class="homeGrid">
 <section class="agenda surface">
 <div class="mastCard">
@@ -57,14 +305,14 @@
 <section class="homeWorks" aria-labelledby="worksHead">
 <div class="line space"><h2 id="worksHead">印刷実績</h2>
 <a href="#records" class="allRecords line">3MF一覧 <svg class="icon" aria-hidden="true"><use href="#sym-arrow"/></svg></a></div>
-<p class="sampleNotice">見本の個人名とチーム名はすべて仮名です。</p>
+<p class="sampleNotice">見本の名前はすべて仮名です。　<a class="shopJump" href="#sales">販売実績を見る →</a></p>
 <div class="workPair" id="printedWorks"></div>
 </section>
 </section>
 <section id="records" aria-labelledby="recordsTitle" hidden>
 <div class="pageHead line space"><div><div class="kicker">Bambu Lab A1 mini</div><h1 id="recordsTitle">印刷実績と3MF</h1></div>
 <a class="subBtn" href="#home"><svg class="icon" aria-hidden="true"><use href="#sym-home"/></svg> ホーム</a></div>
-<p class="sampleNotice">見本の個人名とチーム名はすべて仮名です。</p>
+<p class="sampleNotice">見本の名前はすべて仮名です。　<a class="shopJump" href="#sales">販売実績を見る →</a></p>
 <div class="recordList" id="recordList"></div>
 <div id="fileAccess">
 <p id="linkStatus" role="status"></p>
@@ -222,7 +470,7 @@
 <section id="guide" hidden>
 <div class="pageHead line space"><h1>使い方</h1><a class="subBtn" href="#home"><svg class="icon" aria-hidden="true"><use href="#sym-home"/></svg> ホーム</a></div>
 <div class="guideGrid"><article class="surface pad"><h2>よく使う操作</h2>
-<a href="#home">ホームで今月の作業を確認 <svg class="icon" aria-hidden="true"><use href="#sym-chev"/></svg></a>
+<a href="#studio">工房ノートで今月の作業を確認 <svg class="icon" aria-hidden="true"><use href="#sym-chev"/></svg></a>
 <a href="#records">印刷実績と3MFを確認 <svg class="icon" aria-hidden="true"><use href="#sym-chev"/></svg></a>
 <a href="#calendar">工程表で月を選ぶ <svg class="icon" aria-hidden="true"><use href="#sym-chev"/></svg></a>
 <a href="#medals">見本を拡大・保存 <svg class="icon" aria-hidden="true"><use href="#sym-chev"/></svg></a>
@@ -233,6 +481,23 @@
 </section>
 </main>
 <section id="bookView" hidden><div class="bookbar line space"><a href="#home"><svg class="icon" aria-hidden="true"><use href="#sym-home"/></svg> ホームへ</a><a href="#localBook">ファイル設定 <svg class="icon" aria-hidden="true"><use href="#sym-chev"/></svg></a></div><iframe id="private" title="手元の工房ノート" allow="clipboard-write"></iframe></section>
+<dialog id="workPopup" aria-labelledby="popupName">
+ <button class="popExit" aria-label="作品詳細を閉じる"><svg class="icon" aria-hidden="true"><use href="#sym-close"/></svg></button>
+ <div class="popGrid">
+  <div class="popupGallery">
+   <button class="popPhoto" aria-label="見本を拡大"><img id="popImage" alt=""><span><svg class="icon" aria-hidden="true"><use href="#sym-expand"/></svg></span></button>
+   <div class="photoChoice" role="group" aria-label="ネームタグの見本"><button aria-pressed="true">小豆色</button><button aria-pressed="false">5色の見本</button></div>
+  </div>
+  <div class="popDetails">
+   <div class="eyeline" id="popLabel"></div><h2 id="popupName"></h2>
+   <p id="productNote"></p>
+   <dl><div><dt>サイズ</dt><dd id="productSize"></dd></div><div><dt>素材</dt><dd>PLA樹脂・3Dプリント</dd></div></dl>
+   <p class="popFine">画像は仮名での仕上がり見本です。実物は色味や積層の風合いが一点ずつ異なります。</p>
+   <a href="#message" id="popBack" class="inkLink">裏面の言葉を試す <svg class="icon" aria-hidden="true"><use href="#sym-arrow"/></svg></a>
+   <a href="#order" id="popRequest" class="shopButton">この作品の相談文を作る <svg class="icon" aria-hidden="true"><use href="#sym-arrow"/></svg></a>
+  </div>
+ </div>
+</dialog>
 <dialog id="lightbox"><div class="lightline line space"><a href="#home"><svg class="icon" aria-hidden="true"><use href="#sym-home"/></svg> ホーム</a><a id="lightSave" download><svg class="icon" aria-hidden="true"><use href="#sym-save"/></svg> 画像を保存</a><button id="lightClose" aria-label="閉じる"><svg class="icon" aria-hidden="true"><use href="#sym-close"/></svg></button></div><div id="zoomPic"><img id="bigPic" alt="拡大表示"></div></dialog>
 <noscript>このページを使うにはJavaScriptを有効にしてください。</noscript>
 <script src="artwork.js?v=30.1"></script>
@@ -240,5 +505,6 @@
 <script src="calendar.js?v=29.2"></script>
 <script src="medals/medals.js?v=29.2"></script>
 <script src="works/records.js?v=30.1"></script>
-<script src="reader.js?v=30.1"></script>
+<script src="atelier.js?v=32.0"></script>
+<script src="reader.js?v=32.0"></script>
 </body></html>
